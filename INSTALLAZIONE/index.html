@@ -334,7 +334,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
     <div class="hero-grid">
       <div>
         <div class="pills">
-          <span class="pill">Versione <b>5.2</b></span>
+          <span class="pill">Versione <b>5.3</b></span>
           <span class="pill"><b>ZWCAD</b> 2024–2027 · <b>AutoCAD</b> 2018, 2024–2027</span>
           <span class="pill">Oltre <b>350</b> comandi</span>
           <a class="pill" href="#ia">Nuovo: <b>assistente IA</b></a>
@@ -366,17 +366,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
 <section class="section section-alt" id="novita">
   <div class="container">
     <div class="section-head reveal">
-      <span class="kicker">Novità di ottobre 2026</span>
-      <h2>Cosa c'è di nuovo nella <span class="grad-text">5.2</span></h2>
-      <p>Gran parte dei comandi storici è stata riscritta in moduli .NET più veloci, con gli stessi nomi di sempre: il menu e le abitudini restano quelli.</p>
+      <span class="kicker">Novità di dicembre 2026</span>
+      <h2>Cosa c'è di nuovo nella <span class="grad-text">5.3</span></h2>
+      <p>Tutti i moduli sono stati riscritti in C#, con gli stessi comandi, finestre e file di sempre. In più arrivano i file per Comelz, lo scambio con gli altri CAD e nuovi comandi per lavorare sui pezzi.</p>
     </div>
     <div class="news-grid">
-      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>DIBA, la distinta base in Excel</h3><p>Scheda tecnica e distinta base del modello in un file Excel, con logo e foto dei pezzi. Si scrive anche senza Excel installato.</p></div>
-      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>ATOM Layout dentro il CAD</h3><p>Il piazzamento per la macchina ATOM si prepara nel disegno e si salva in <code>.lay</code>, <code>.die</code> e <code>.shc</code>, senza passare da altri programmi.</p></div>
-      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Tacche tagliate in 8 forme</h3><p>V, arco, U, rettangolo, coda di rondine, fessura, poligono, anche raccordate. Con anteprima, in AAMA e nelle tacche.</p></div>
-      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Confronto dei nesting</h3><p>Lancia tutte le strategie insieme e scegli la migliore: tavole usate, occupazione e anteprima in una sola finestra.</p></div>
-      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Anagrafiche di materiali e accessori</h3><p>Per ogni materiale codice, fornitore, prezzo, pelle o rotolo e colore; per ogni accessorio codice e fornitore (<code>ED-DB-ACC</code>). Le usano consumi, costi e DIBA, e si scambiano con Excel in CSV. Più la mappa colorata dei materiali e il controllo dei pezzi senza nome o materiale.</p></div>
-      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Un installatore, nove CAD</h3><p>Un solo setup chiede dove installare: AutoCAD 2018, 2024, 2025, 2026, 2027 o ZWCAD 2024, 2025, 2026, 2027, e ti dice quali hai sul PC. Fa da solo la copia di sicurezza dei file del CAD.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Comelz e Caligola</h3><p>I file per le macchine Comelz escono dal disegno: <code>.cpz</code>, <code>.cmz</code> e progetti <code>.cal</code> di Caligola, di tipo Pelletteria o Calzatura, con tagli, tacche, fori e disegni a penna o a riferimento. <code>COMELZ-TUTTO</code> li scrive tutti con una selezione, e <code>COMELZ-IMPORTA</code> riporta nel CAD i file esistenti.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>DXF degli altri CAD</h3><p>Importi ed esporti i DXF dei CAD di modelleria più diffusi con quasi 200 profili pronti, più AAMA standard e ASTM D6673. Profili confrontati file per file con CalCon (<code>CAD-IMPORTA</code>, <code>CAD-ESPORTA</code>).</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Sposta, copia e scala i pezzi</h3><p>Scegli il contorno esterno e il pezzo si sposta o si copia intero, con tutto quello che ha dentro (<code>SPOSTA-PEZZO</code>, <code>COPIA-PEZZO</code>). <code>SCALAXY</code> scala i pezzi con fattori diversi in X e Y sul loro centro.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Controllo dei contorni su misura</h3><p>Accendi e spegni ogni controllo e cambi i limiti. Trova anche pezzi e linee sovrapposti, tratti corti, tacche staccate o doppie, oggetti fuori piano, e molti si correggono con un clic. <code>SEMPLIFICA_CONTORNI</code> toglie i vertici inutili senza cambiare la sagoma.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Tutte le impostazioni in una finestra</h3><p>Con <code>IMPOSTAZIONI</code> trovi in un posto solo le opzioni di tutti i comandi di Leonardo, senza cercarle comando per comando.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Costruzioni dal manuale di modelleria</h3><p>Nel disegnatore <code>DQ</code> le costruzioni classiche delle borse: quadrante e fianco a fascia, fianco a rientrare, montaggio in forma, fondo con guardolo, fodera a sacchetto, maniglia tubolare, Bugatti e centine.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuovo</span><h3>Assistente IA: Professor Mauro</h3><p>Un nuovo profilo che spiega i comandi di Leonardo passo per passo. Nella chat puoi allegare immagini e PDF, e la configurazione ha la sua finestra.</p></div>
+      <div class="card reveal"><span class="tag-new">Migliorato</span><h3>Taglio e nesting più precisi</h3><p>Nesting sulla forma vera senza sovrapposizioni e con il bordo esatto. In AAMA le tacche disegnate si intagliano anche sui tagli interni aperti. ATOM importa i layout e prepara una cartella per articolo.</p></div>
+      <div class="card reveal"><span class="tag-new">Migliorato</span><h3>AutoCAD come ZWCAD</h3><p>Su AutoCAD le barre degli strumenti hanno tutti i pulsanti nuovi e la guida è la stessa di ZWCAD, con il capitolo sull'assistente IA. Nuovo anche lo stile delle finestre, Classico o Windows 11.</p></div>
     </div>
   </div>
 </section>
@@ -411,7 +414,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
     <div class="news-grid">
       <div class="card reveal"><div class="ico">🔎</div><h3>Legge e guarda il disegno</h3><p>Pezzi, materiali e quantità, tavole, testi e layer; un'immagine del disegno quando serve; due pezzi a confronto, con le differenze di forma in millimetri.</p></div>
       <div class="card reveal"><div class="ico">✅</div><h3>Comandi con conferma</h3><p>Lancia solo i comandi di Leonardo ammessi, chiede conferma prima di scrivere nel disegno e l'ultimo comando si annulla con un clic.</p></div>
-      <div class="card reveal"><div class="ico">🧑‍🎨</div><h3>Profili per ogni lavoro</h3><p>Modellista, Esperto Python, Disegnatore polilinee, Esperto anagrafiche: scegli chi ti risponde. Puoi aprire più finestre, ognuna con il suo profilo.</p></div>
+      <div class="card reveal"><div class="ico">🧑‍🎨</div><h3>Profili per ogni lavoro</h3><p>Modellista, Esperto Python, Disegnatore polilinee, Esperto anagrafiche e Professor Mauro, che ti spiega i comandi: scegli chi ti risponde. Puoi aprire più finestre, ognuna con il suo profilo.</p></div>
       <div class="card reveal"><div class="ico">🔐</div><h3>La tua IA, la tua chiave</h3><p>Scegli tu il fornitore e il modello, con la tua chiave. I dati del disegno vanno solo al fornitore che hai scelto.</p></div>
       <div class="card reveal"><div class="ico">🔌</div><h3>Anche con Claude, via MCP</h3><p>Leonardo si collega a Claude attraverso MCP (<code>LeonardoMcp.exe</code>): gli stessi strumenti, dal programma che usi già.</p></div>
       <div class="card reveal"><div class="ico">🪟</div><h3>Più chat, più disegni</h3><p>Apri più finestre di chat insieme, ognuna con la sua conversazione, il suo modello e il suo profilo, e scegli per ognuna su quale disegno aperto lavorare.</p></div>
@@ -480,7 +483,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
           <li>Unione dei tratti in polilinee chiuse, anche senza PEDIT.</li>
           <li>Stesso verso per tutti i contorni e nuovo punto di inizio.</li>
         </ul>
-        <div class="cmds"><span class="cmd">CONTROLLA_CONTORNI</span><span class="cmd">CATENA_UNISCI</span><span class="cmd">TROVA_GAP</span><span class="cmd">VERSO_UNIFORME</span><span class="cmd">Y</span><span class="cmd">PC</span></div>
+        <div class="cmds"><span class="cmd">CONTROLLA_CONTORNI</span><span class="cmd">CATENA_UNISCI</span><span class="cmd">TROVA_GAP</span><span class="cmd">VERSO_UNIFORME</span><span class="cmd">SEMPLIFICA_CONTORNI</span><span class="cmd">Y</span><span class="cmd">PC</span></div>
       </div>
       <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>CONTROLLA_CONTORNI</em></div><img class="zoomable" loading="lazy" src="img/controlla_contorni.png" alt="Finestra Controllo dei contorni con l'elenco dei problemi trovati" data-cap="CONTROLLA_CONTORNI: errori e avvisi del disegno, con un clic l'oggetto si accende."></div>
     </div>
@@ -517,14 +520,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
     <div class="feat reveal">
       <div class="feat-text">
         <span class="feat-num">07 · TAGLIO</span>
-        <h3>AAMA, ATOM, Geber e Modaris</h3>
+        <h3>AAMA, ATOM, Comelz, Geber e Modaris</h3>
         <p>Dalle sagome ai file per la macchina da taglio, senza toccare il disegno. Prima di scrivere, una finestra mostra errori e avvisi: un clic porta al pezzo.</p>
         <ul>
           <li>DXF AAMA in un file unico o un file per pezzo, anche per cartelle intere.</li>
           <li>Layout ATOM con file <code>.lay</code>, <code>.die</code>, <code>.shc</code>.</li>
+          <li>File Comelz <code>.cpz</code>, <code>.cmz</code> e progetti <code>.cal</code> di Caligola.</li>
+          <li>DXF degli altri CAD con quasi 200 profili, in entrata e in uscita.</li>
           <li>Tacche Geber, dime e conversione da Modaris (Lectra).</li>
         </ul>
-        <div class="cmds"><span class="cmd">AAMA</span><span class="cmd">AAMA_ESTRAI</span><span class="cmd">AAMA-BATCH</span><span class="cmd">ATOM-LAYOUT</span><span class="cmd">GEBER</span><span class="cmd">MODARIS-AAMA</span></div>
+        <div class="cmds"><span class="cmd">AAMA</span><span class="cmd">AAMA_ESTRAI</span><span class="cmd">AAMA-BATCH</span><span class="cmd">ATOM-LAYOUT</span><span class="cmd">GEBER</span><span class="cmd">MODARIS-AAMA</span><span class="cmd">COMELZ-TUTTO</span><span class="cmd">CAD-IMPORTA</span></div>
       </div>
       <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>AAMA · Controllo dei pezzi</em></div><img class="zoomable" loading="lazy" src="img/aama-controllo.png" alt="Finestra Controllo dei pezzi AAMA con errori e avvisi" data-cap="AAMA: il controllo dei pezzi prima di creare i blocchi per la macchina da taglio."></div>
     </div>
@@ -710,7 +715,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
       <details><summary>Cos'è l'assistente IA?</summary><p>Una chat dentro il CAD (comando <code>LEO_IA</code>): chiedi in italiano e l'assistente legge il disegno, guarda i pezzi, li confronta e, se gli dai il permesso, lancia i comandi di Leonardo chiedendoti conferma. Scegli tu il fornitore di IA e usi la tua chiave; si collega anche a Claude via MCP. È disponibile per ogni versione: ZWCAD 2024–2027, AutoCAD 2018 e 2024–2027.</p></details>
       <details><summary>Come si installa?</summary><p>Con un installatore unico: nella prima pagina scegli su quale programma installare, fra nove voci (AutoCAD 2018, 2024, 2025, 2026, 2027 e ZWCAD 2024, 2025, 2026, 2027), e ti dice quali sono installati sul PC. Poi trova dove è installato il CAD, fa una copia di sicurezza dei file che sostituisce e mette menu, icone, blocchi ed elenchi. All'avvio del CAD i comandi sono già pronti.</p></details>
       <details><summary>Arrivo da Mozart o da un altro programma: quanto ci metto a imparare?</summary><p>Poco. Chi arriva da Mozart ritrova le sue tacche e le converte con un comando. Il menu è diviso per fasi di lavoro e la guida in italiano spiega ogni comando con le sue finestre.</p></details>
-      <details><summary>Posso usare i miei disegni attuali?</summary><p>Sì: Leonardo lavora su normali file DWG e DXF. Converte anche i file Modaris e le tacche dei formati più usati.</p></details>
+      <details><summary>Posso usare i miei disegni attuali?</summary><p>Sì: Leonardo lavora su normali file DWG e DXF. Converte anche i file Modaris, legge e scrive i file Comelz e Caligola e i DXF degli altri CAD più diffusi, e le tacche dei formati più usati.</p></details>
       <details><summary>Come funziona il calcolo dei consumi?</summary><p>Il comando <code>NOG</code> calcola per categoria la superficie netta e poi aggiunge gli sfridi, mostrando ogni passaggio. Lo sfrido si può impostare o misurare piazzando i pezzi su una pelle campione, anche con i difetti.</p></details>
       <details><summary>Funziona con la mia macchina da taglio?</summary><p>Leonardo scrive il DXF AAMA che leggono la maggior parte delle macchine, i file per ATOM e le tacche Geber, con configurazioni di layer e colori per ogni macchina. Se hai dubbi, mandami un file di esempio.</p></details>
       <details><summary>Che supporto ricevo?</summary><p>Supporto via email con risposta entro 24 ore, la guida completa in italiano e gli aggiornamenti inclusi nella licenza.</p></details>
@@ -739,7 +744,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
 <footer>
   <div class="container foot">
     <a class="brand" href="#top"><img src="img/logo.png" alt="">Leonardo Pattern Design</a>
-    <span>© 2026 Leonardo Guasqui · versione 5.2 · ZWCAD e AutoCAD sono marchi dei rispettivi proprietari</span>
+    <span>© 2026 Leonardo Guasqui · versione 5.3 · ZWCAD e AutoCAD sono marchi dei rispettivi proprietari</span>
     <a href="#top">↑ Torna su</a>
   </div>
 </footer>
