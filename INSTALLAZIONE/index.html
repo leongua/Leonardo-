@@ -106,11 +106,11 @@ code,.cmd{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
 .zoomable{cursor:zoom-in}
 
 /* ---------- numeri ---------- */
-.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .stat{background:var(--bg);padding:26px 18px;text-align:center}
 .stat strong{display:block;font-family:var(--head);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
 .stat span{color:var(--text3);font-size:.9rem}
-@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
 
 /* ---------- novità ---------- */
 .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -356,6 +356,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
     <div class="stats reveal">
       <div class="stat"><strong class="grad-text">350+</strong><span>comandi</span></div>
       <div class="stat"><strong class="grad-text">19</strong><span>versioni di CAD</span></div>
+      <div class="stat"><strong class="grad-text">9</strong><span>lingue</span></div>
       <div class="stat"><strong class="grad-text">16</strong><span>strategie di nesting</span></div>
       <div class="stat"><strong class="grad-text">8</strong><span>forme di tacca</span></div>
     </div>
