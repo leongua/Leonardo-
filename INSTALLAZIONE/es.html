@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Pattern Design | El CAD para marroquinería en ZWCAD y AutoCAD</title>
+<link rel="alternate" hreflang="it" href="https://www.guasqui.it/">
+<link rel="alternate" hreflang="en" href="https://www.guasqui.it/en.html">
+<link rel="alternate" hreflang="fr" href="https://www.guasqui.it/fr.html">
+<link rel="alternate" hreflang="es" href="https://www.guasqui.it/es.html">
+<link rel="alternate" hreflang="de" href="https://www.guasqui.it/de.html">
+<link rel="alternate" hreflang="pt" href="https://www.guasqui.it/pt.html">
+<link rel="alternate" hreflang="zh" href="https://www.guasqui.it/zh.html">
+<link rel="alternate" hreflang="sq" href="https://www.guasqui.it/sq.html">
+<link rel="alternate" hreflang="ru" href="https://www.guasqui.it/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://www.guasqui.it/">
+
+
+
+
+<meta name="description" content="Leonardo Pattern Design: más de 350 comandos para patronistas de marroquinería en ZWCAD 2015+ y 2017-2027 y AutoCAD 2018 y 2022-2027, en nueve idiomas. Patrones, piquetes, nesting, AAMA, ATOM, consumos, DIBA.">
+<meta property="og:title" content="Leonardo Pattern Design">
+<meta property="og:description" content="El CAD que da forma a tus bolsos, del dibujo al corte. ZWCAD 2015+ y 2017-2027, AutoCAD 2018 y 2022-2027.">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b0f1a; --card:#111726; --card2:#151c2e; --line:rgba(255,255,255,.08);
+  --text:#e9edf5; --text2:#aab3c5; --text3:#7d879b;
+  --cyan:#22d3ee; --blue:#3b82f6; --violet:#8b5cf6; --green:#34d399; --amber:#fbbf24;
+  --grad:linear-gradient(100deg,#22d3ee 0%,#3b82f6 50%,#8b5cf6 100%);
+  --r:16px; --shadow:0 20px 60px rgba(0,0,0,.45);
+  --head:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.2;letter-spacing:-.01em}
+code,.cmd{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:.8rem}
+.section{padding:96px 0}
+.section-alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:720px;margin:0 auto 56px;text-align:center}
+.section-head h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:.8rem}
+.section-head p{color:var(--text2);font-size:1.06rem}
+
+/* ---------- bottoni ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:600;font-size:.98rem;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(59,130,246,.35)}
+.btn-grad:hover{box-shadow:0 12px 40px rgba(139,92,246,.45)}
+.btn-ghost{border-color:rgba(255,255,255,.18);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,10,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);font-family:var(--head);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.7rem;color:var(--text3);letter-spacing:.06em;margin-top:-3px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{color:var(--text2);font-size:.92rem;font-weight:500;padding:.45rem .7rem;border-radius:8px}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06);text-decoration:none}
+.nav-links .btn{padding:.55rem 1rem;font-size:.9rem;color:#fff;margin-left:6px}
+.nav-links .btn:hover{background:var(--grad)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:44px;height:40px;font-size:1.25rem;cursor:pointer}
+@media (max-width:1360px){
+  .burger{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:#070a12;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5);max-height:calc(100vh - 64px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.85rem .6rem;font-size:1rem;border-bottom:1px solid var(--line);border-radius:0}
+  .nav-links .btn{margin:14px 0 0;justify-content:center;border-radius:999px;border-bottom:0}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:140px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:900px;background:
+  radial-gradient(600px 380px at 15% 20%,rgba(34,211,238,.16),transparent 70%),
+  radial-gradient(640px 420px at 85% 10%,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(180deg,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:48px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font-size:.8rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text2)}
+.pill b{color:var(--cyan);font-weight:600}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;margin-bottom:20px}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:560px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-shot{position:relative}
+.hero-shot{max-width:540px;margin:0 auto;width:100%}
+.mascot{width:100%;height:auto;border-radius:50%;aspect-ratio:1/1;object-fit:cover;object-position:42% 50%;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 71%);filter:drop-shadow(0 0 40px rgba(59,130,246,.35));animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border-radius:12px;background:rgba(17,23,38,.92);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.82rem;font-weight:600;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.c1{top:8%;right:0}.chip.c2{top:52%;left:-6px}.chip.c3{bottom:6%;right:6%}
+@media (max-width:900px){
+  .hero{padding:110px 0 60px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-shot{max-width:380px}
+  .chip.c2{left:0}
+}
+
+/* ---------- finestra (cornice delle schermate) ---------- */
+.window{background:#f3f4f6;border-radius:12px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06)}
+.window-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e5e7eb;border-bottom:1px solid #d1d5db}
+.window-bar span{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.window-bar span:nth-child(1){background:#f87171}.window-bar span:nth-child(2){background:#fbbf24}.window-bar span:nth-child(3){background:#34d399}
+.window-bar em{margin-left:8px;font-style:normal;font-size:.75rem;color:#4b5563;font-family:ui-monospace,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.window img{width:100%;height:auto;background:#fff}
+.zoomable{cursor:zoom-in}
+
+/* ---------- numeri ---------- */
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--bg);padding:26px 18px;text-align:center}
+.stat strong{display:block;font-family:var(--head);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.stat span{color:var(--text3);font-size:.9rem}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
+
+/* ---------- novità ---------- */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .2s,border-color .2s,background .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35);background:var(--card2)}
+.card h3{font-size:1.12rem;margin-bottom:.5rem}
+.card p{color:var(--text2);font-size:.96rem}
+.card .tag-new{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b1220;background:var(--grad);padding:.2rem .55rem;border-radius:6px;margin-bottom:.9rem}
+.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);margin-bottom:1rem}
+@media (max-width:960px){.news-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.news-grid{grid-template-columns:1fr}}
+
+/* ---------- assistente IA ---------- */
+.section-ia{background:radial-gradient(900px 420px at 85% 0%,rgba(139,92,246,.16),transparent 70%),radial-gradient(700px 380px at 0% 100%,rgba(34,211,238,.10),transparent 70%)}
+.ia-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:40px}
+.ia-text p{color:var(--text2);margin-bottom:1rem;font-size:1.03rem}
+.ia-text .avail{display:inline-block;font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:10px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);color:var(--text)}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.chat-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--text3)}
+.chat-bar b{color:var(--text);font-family:var(--head)}
+.chat-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:.65rem .9rem;border-radius:14px;font-size:.93rem;line-height:1.45}
+.msg.u{align-self:flex-end;background:rgba(59,130,246,.22);border:1px solid rgba(59,130,246,.35)}
+.msg.a{align-self:flex-start;background:var(--card2);border:1px solid var(--line);color:var(--text2)}
+.msg.a code{font-size:.85em}
+.chat-note{padding:0 16px 14px;font-size:.75rem;color:var(--text3)}
+@media (max-width:900px){.ia-grid{grid-template-columns:1fr}}
+
+/* ---------- funzioni ---------- */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:44px 0}
+.feat+.feat{border-top:1px solid var(--line)}
+.feat.rev .feat-text{order:2}
+.feat-num{font-family:var(--head);font-weight:800;font-size:.85rem;color:var(--violet);letter-spacing:.1em}
+.feat h3{font-size:clamp(1.35rem,2.6vw,1.8rem);margin:.4rem 0 .8rem}
+.feat p{color:var(--text2);margin-bottom:.9rem}
+.feat ul{list-style:none;margin:0 0 1rem}
+.feat li{position:relative;padding-left:1.5rem;color:var(--text2);margin:.35rem 0;font-size:.97rem}
+.feat li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+.cmds{display:flex;flex-wrap:wrap;gap:6px}
+.cmd{font-size:.76rem;padding:.2rem .5rem;border-radius:6px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#c4b5fd}
+@media (max-width:900px){
+  .feat{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px 0}
+  .feat.rev .feat-text{order:0}
+}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.more-grid .card h3{display:flex;align-items:center;gap:.6rem}
+.more-grid .card p{margin-bottom:.9rem}
+@media (max-width:960px){.more-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.more-grid{grid-template-columns:1fr}}
+
+/* ---------- flusso ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:passo}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px 70px}
+.step::before{counter-increment:passo;content:counter(passo);position:absolute;left:20px;top:22px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:var(--head);font-weight:800;background:var(--grad);color:#fff}
+.step h3{font-size:1.02rem;margin-bottom:.35rem}
+.step p{font-size:.92rem;color:var(--text2)}
+@media (max-width:960px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.flow{grid-template-columns:1fr}}
+
+/* ---------- galleria ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:zoom-in;transition:transform .2s,border-color .2s;text-align:left;color:inherit;font:inherit;padding:0}
+.g-item:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35)}
+.g-item .thumb{aspect-ratio:16/10;background:#f3f4f6;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.g-item .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.g-item .cap{padding:14px 16px}
+.g-item .cap b{display:block;font-family:var(--head);font-size:.98rem;margin-bottom:.15rem}
+.g-item .cap span{font-size:.86rem;color:var(--text3)}
+@media (max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
+/* lettore video: filmato grande + elenco dei comandi */
+.player{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.player-main{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.player-main video{width:100%;display:block;background:#000;aspect-ratio:1280/974}
+.player-cap{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:14px 18px;flex-wrap:wrap}
+.player-cap b{font-family:var(--head);font-size:1.08rem}
+.player-cap span{color:var(--text2);font-size:.94rem;flex:1 1 260px}
+.player-cap em{font-style:normal;font-size:.8rem;color:var(--text3)}
+.playlist{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px}
+.playlist button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.playlist button:hover{border-color:rgba(34,211,238,.35);background:var(--card2)}
+.playlist button.on{border-color:rgba(34,211,238,.7);background:var(--card2);box-shadow:inset 3px 0 0 #22d3ee}
+.playlist img{width:96px;aspect-ratio:1280/974;object-fit:cover;border-radius:8px;display:block;background:#000}
+.playlist .t{display:block;font-weight:600;font-size:.92rem;line-height:1.3}
+.playlist .d{display:block;font-size:.78rem;color:var(--text3);margin-top:2px}
+@media (max-width:900px){.player{grid-template-columns:1fr}.playlist{max-height:none;padding-right:0}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,5,10,.92);display:none;align-items:center;justify-content:center;padding:56px 16px 24px;flex-direction:column;gap:14px}
+.lb.open{display:flex}
+.lb img{max-width:min(1300px,100%);max-height:calc(100vh - 140px);border-radius:10px;background:#fff;box-shadow:var(--shadow);object-fit:contain}
+.lb p{color:var(--text2);text-align:center;max-width:800px;font-size:.95rem}
+.lb-btn{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.lb-btn:hover{background:rgba(255,255,255,.16)}
+.lb-close{top:12px;right:14px}.lb-prev{left:14px;top:50%}.lb-next{right:14px;top:50%}
+@media (max-width:620px){.lb-prev,.lb-next{top:auto;bottom:14px}}
+
+/* ---------- icone ---------- */
+.icons-band{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#0e1320}
+.icons-band .mosaic{position:absolute;inset:0;background:url("img/icone.png") center/720px auto repeat;opacity:.22;filter:saturate(1.1)}
+.icons-band .mosaic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,19,32,.55) 0%,rgba(14,19,32,.95) 70%)}
+.icons-band .inner{position:relative;padding:72px 24px;text-align:center}
+.icons-band h2{font-size:clamp(1.6rem,3.6vw,2.5rem);margin-bottom:.8rem}
+.icons-band p{color:var(--text2);max-width:640px;margin:0 auto}
+
+/* ---------- compatibilità ---------- */
+.compat{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cad-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.cad-table th,.cad-table td{padding:.7rem .4rem;border-bottom:1px solid var(--line);text-align:left}
+.cad-table th{color:var(--text3);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.cad-table td:last-child{text-align:right}
+.ok{display:inline-block;padding:.15rem .55rem;border-radius:6px;font-size:.78rem;font-weight:600;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin-top:.4rem}
+.fmt span{padding:.4rem .75rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.88rem;color:var(--text2)}
+.fmt span b{color:var(--text)}
+@media (max-width:860px){.compat{grid-template-columns:1fr}}
+
+/* ---------- licenza ---------- */
+.lic{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px}
+@media (max-width:860px){.lic{grid-template-columns:1fr}}
+
+/* ---------- prezzi ---------- */
+.pricing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;max-width:780px;margin:0 auto}
+.price{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 22px}
+.price.best{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 18px 50px rgba(59,130,246,.18)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;padding:.25rem .8rem;border-radius:999px;white-space:nowrap}
+.price h3{font-size:1.1rem;margin-bottom:.3rem}
+.price .for{color:var(--text3);font-size:.88rem;min-height:2.6em}
+.price .val{font-family:var(--head);font-size:2.2rem;font-weight:800;margin:.9rem 0 .1rem}
+.price .val small{font-size:.95rem;font-weight:500;color:var(--text3)}
+.price .note{font-size:.84rem;color:var(--green);min-height:1.4em}
+.price ul{list-style:none;margin:1rem 0 1.4rem;flex:1}
+.price li{padding:.38rem 0 .38rem 1.5rem;position:relative;font-size:.93rem;color:var(--text2);border-bottom:1px dashed rgba(255,255,255,.06)}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:700}
+.price .btn{justify-content:center}
+.price-foot{text-align:center;color:var(--text3);font-size:.9rem;margin-top:24px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border-radius:var(--r);background:linear-gradient(100deg,rgba(34,211,238,.10),rgba(139,92,246,.14));border:1px solid rgba(139,92,246,.35)}
+.buy b{display:block;font-family:var(--head);font-size:1.15rem;margin-bottom:.2rem}
+.buy span{color:var(--text2);font-size:.94rem}
+.buy-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:620px){.pricing{grid-template-columns:1fr;row-gap:30px}}
+
+.trial{margin-top:56px;text-align:center;padding:48px 24px;border-radius:22px;background:radial-gradient(500px 220px at 20% 0%,rgba(34,211,238,.16),transparent 70%),radial-gradient(500px 220px at 80% 100%,rgba(139,92,246,.18),transparent 70%),var(--card);border:1px solid var(--line)}
+.trial h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:.7rem}
+.trial p{color:var(--text2);max-width:620px;margin:0 auto 1.6rem}
+
+/* ---------- chi sono ---------- */
+.about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;text-align:center}
+.about-card img{width:120px;height:120px;border-radius:28px;margin:0 auto 1rem}
+.about-card h3{font-size:1.2rem}
+.about-card p{color:var(--text3);font-size:.92rem}
+.about-text p{color:var(--text2);margin-bottom:1rem;font-size:1.03rem}
+.about-text h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:1rem}
+.timeline{list-style:none;margin-top:1.4rem;border-left:2px solid rgba(139,92,246,.4);padding-left:22px}
+.timeline li{position:relative;margin-bottom:1.1rem;color:var(--text2);font-size:.96rem}
+.timeline li::before{content:"";position:absolute;left:-29px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.timeline b{color:var(--text)}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--cyan);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--text2)}
+
+/* ---------- contatti / footer ---------- */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact .card{text-align:center}
+.contact .ico{margin:0 auto 1rem}
+.contact a,.contact span{font-weight:600}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-size:.88rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.foot .brand{font-size:1rem}
+
+/* ---------- comparsa ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.g-item{transition:none}
+  .mascot{animation:none}
+}
+.nav-links a{white-space:nowrap;padding:.45rem .55rem}.lang-sel{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;font:inherit;font-size:.88rem;margin-left:6px;cursor:pointer}.lang-sel option{background:#070a12;color:#fff}@media (max-width:980px){.lang-li{padding:.6rem}.lang-sel{margin:0;width:100%}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Leonardo Pattern Design, volver arriba">
+      <img src="img/logo.png" alt="">
+      <span>Leonardo<small>PATTERN DESIGN</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#novita">Novedades</a></li>
+      <li><a href="#ia">Asistente IA</a></li>
+      <li><a href="#funzioni">Funciones</a></li>
+      <li><a href="#flusso">Flujo</a></li>
+      <li><a href="#video">Vídeo</a></li>
+      <li><a href="#galleria">Galería</a></li>
+      <li><a href="#compatibilita">Compatibilidad</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="printserver.html">Print server</a></li>
+      <li><a href="#contatti">Contacto</a></li>
+      <li class="lang-li"><select class="lang-sel" aria-label="Lingua / Language" onchange="location.href=this.value"><option value="index.html" lang="it">Italiano</option><option value="en.html" lang="en">English</option><option value="fr.html" lang="fr">Français</option><option value="es.html" lang="es" selected>Español</option><option value="de.html" lang="de">Deutsch</option><option value="pt.html" lang="pt">Português</option><option value="zh.html" lang="zh">中文</option><option value="sq.html" lang="sq">Shqip</option><option value="ru.html" lang="ru">Русский</option></select></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="pills">
+          <span class="pill">Versión <b>5.3</b></span>
+          <span class="pill"><b>ZWCAD</b> 2015+, 2017–2027 · <b>AutoCAD</b> 2018, 2022–2027</span>
+          <span class="pill">Más de <b>350</b> comandos</span>
+          <a class="pill" href="#ia">Nuevo: <b>asistente IA</b></a>
+        </div>
+        <h1>El CAD que da forma a tus bolsos, <span class="grad-text">del dibujo al corte.</span></h1>
+        <p class="hero-sub">Leonardo Pattern Design es el complemento para ZWCAD y AutoCAD pensado para el patronaje de marroquinería. Dibujas los patrones, pones los piquetes y los datos de cada pieza, preparas el corte y calculas consumos y costes, sin salir del CAD.</p>
+        <div class="hero-cta">
+          <a class="btn btn-grad" href="#video">▶ Ver los vídeos</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <span class="chip c1"><i style="background:var(--cyan)"></i>Patrones con vista previa</span>
+        <span class="chip c2"><i style="background:var(--violet)"></i>Piquetes en 8 formas</span>
+        <span class="chip c3"><i style="background:var(--green)"></i>Listo para el corte</span>
+        <img class="mascot" src="img/mascotte.jpg" width="513" height="403" alt="La mascota de Leonardo: un rostro estilizado con barba, en azul y violeta, dentro de un anillo luminoso">
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><strong class="grad-text">350+</strong><span>comandos</span></div>
+      <div class="stat"><strong class="grad-text">19</strong><span>versiones de CAD</span></div>
+      <div class="stat"><strong class="grad-text">9</strong><span>idiomas</span></div>
+      <div class="stat"><strong class="grad-text">16</strong><span>estrategias de nesting</span></div>
+      <div class="stat"><strong class="grad-text">8</strong><span>formas de piquete</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOVITÀ ============ -->
+<section class="section section-alt" id="novita">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Novedades de diciembre de 2026</span>
+      <h2>Qué hay de nuevo en la <span class="grad-text">5.3</span></h2>
+      <p>Todos los módulos se han reescrito en C#, con los mismos comandos, ventanas y archivos de siempre. Además llegan los archivos para Comelz, el intercambio con otros CAD y nuevos comandos para trabajar con las piezas.</p>
+    </div>
+    <div class="news-grid">
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>Comelz y Caligola</h3><p>Los archivos para las máquinas Comelz salen del dibujo: <code>.cpz</code>, <code>.cmz</code> y proyectos <code>.cal</code> de Caligola, de tipo Marroquinería o Calzado, con cortes, piquetes, taladros y trazos a pluma o de referencia. <code>COMELZ-TUTTO</code> los genera todos con una sola selección, y <code>COMELZ-IMPORTA</code> devuelve al CAD los archivos existentes.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>DXF de otros CAD</h3><p>Importas y exportas los DXF de los CAD de patronaje más usados con casi 200 perfiles listos, además de AAMA estándar y ASTM D6673. Perfiles comparados archivo por archivo con CalCon (<code>CAD-IMPORTA</code>, <code>CAD-ESPORTA</code>).</p></div>
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>Mueve, copia y escala las piezas</h3><p>Eliges el contorno exterior y la pieza se mueve o se copia entera, con todo lo que lleva dentro (<code>SPOSTA-PEZZO</code>, <code>COPIA-PEZZO</code>). <code>SCALAXY</code> escala las piezas con factores distintos en X e Y respecto a su centro.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>Control de contornos a medida</h3><p>Activas y desactivas cada control y cambias los límites. También encuentra piezas y líneas superpuestas, tramos cortos, piquetes sueltos o duplicados y objetos fuera del plano, y muchos se corrigen con un clic. <code>SEMPLIFICA_CONTORNI</code> elimina los vértices innecesarios sin cambiar el patrón.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>Todos los ajustes en una ventana</h3><p>Con <code>IMPOSTAZIONI</code> tienes en un solo sitio las opciones de todos los comandos de Leonardo, sin buscarlas comando por comando.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>Construcciones del manual de patronaje</h3><p>En el dibujador <code>DQ</code> están las construcciones clásicas de los bolsos: cara y lateral con banda, lateral metido, montaje en horma, fondo con vivo, forro tipo saco, asa tubular, Bugatti y cimbras.</p></div>
+      <div class="card reveal"><span class="tag-new">Nuevo</span><h3>Asistente IA: Professor Mauro</h3><p>Un nuevo perfil que explica los comandos de Leonardo paso a paso. En el chat puedes adjuntar imágenes y PDF, y la configuración tiene su propia ventana.</p></div>
+      <div class="card reveal"><span class="tag-new">Mejorado</span><h3>Corte y nesting más precisos</h3><p>Nesting sobre la forma real, sin solapamientos y con el borde exacto. En AAMA los piquetes dibujados se cortan también en los cortes interiores abiertos. ATOM importa los layouts y prepara una carpeta por artículo.</p></div>
+      <div class="card reveal"><span class="tag-new">Mejorado</span><h3>AutoCAD como ZWCAD</h3><p>En AutoCAD las barras de herramientas tienen todos los botones nuevos y la guía es la misma que en ZWCAD, con el capítulo sobre el asistente IA. También es nuevo el estilo de las ventanas, Clásico o Windows 11.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSISTENTE IA ============ -->
+<section class="section section-ia" id="ia">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Novedad · Asistente IA</span>
+      <h2>Pregúntale al dibujo, <span class="grad-text">en español</span></h2>
+      <p>Un asistente de inteligencia artificial dentro del CAD, que conoce el oficio del patronista y los comandos de Leonardo.</p>
+    </div>
+
+    <div class="ia-grid">
+      <div class="ia-text reveal">
+        <p>Con el comando <code>LEO_IA</code> se abre un chat junto al dibujo. Haz la pregunta como se la harías a un compañero: el asistente lee las piezas, los materiales y las cantidades de los bloques <code>DATIM</code> y <code>DATIT</code>, las mesas, los textos y las capas, y te responde. Si hace falta, mira una imagen del dibujo, compara dos piezas y resalta aquellas de las que habla.</p>
+        <p>También puede ejecutar los comandos de Leonardo que le permitas, pidiéndote confirmación antes de tocar el dibujo; y lo que ha hecho se deshace con un clic. Las cuentas las hace Leonardo, como siempre: consumos, costes y listas de materiales salen de sus comandos.</p>
+        <span class="avail">Disponible para todas las versiones: ZWCAD 2015+ y 2017–2027, AutoCAD 2018 y 2022–2027</span>
+      </div>
+      <div class="chat reveal" aria-label="Ejemplo de conversación con el asistente">
+        <div class="chat-bar"><b>Leonardo IA</b> · perfil Patronista</div>
+        <div class="chat-body">
+          <div class="msg u">¿Qué piezas todavía no tienen material?</div>
+          <div class="msg a">Dos: <b>Banda</b> y <b>Forro del bolsillo</b>. Las he resaltado en el dibujo. ¿Quieres que abra <code>MAT</code> sobre ellas?</div>
+          <div class="msg u">Sí, y después calcula los consumos.</div>
+          <div class="msg a">Hecho. Antes de ejecutar <code>NOG</code> te pido confirmación: el cálculo lo hace Leonardo, yo te explico el resultado.</div>
+        </div>
+        <div class="chat-note">Ejemplo de conversación.</div>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      <div class="card reveal"><div class="ico">🔎</div><h3>Lee y mira el dibujo</h3><p>Piezas, materiales y cantidades, mesas, textos y capas; una imagen del dibujo cuando hace falta; dos piezas comparadas, con las diferencias de forma en milímetros.</p></div>
+      <div class="card reveal"><div class="ico">✅</div><h3>Comandos con confirmación</h3><p>Ejecuta solo los comandos de Leonardo permitidos, pide confirmación antes de escribir en el dibujo y el último comando se deshace con un clic.</p></div>
+      <div class="card reveal"><div class="ico">🧑‍🎨</div><h3>Perfiles para cada trabajo</h3><p>Patronista, Experto en Python, Dibujante de polilíneas, Experto en bases de datos y Professor Mauro, que te explica los comandos: tú eliges quién te responde. Puedes abrir varias ventanas, cada una con su perfil.</p></div>
+      <div class="card reveal"><div class="ico">🔐</div><h3>Tu IA, tu clave</h3><p>Tú eliges el proveedor y el modelo, con tu propia clave. Los datos del dibujo van solo al proveedor que hayas elegido.</p></div>
+      <div class="card reveal"><div class="ico">🔌</div><h3>También con Claude, vía MCP</h3><p>Leonardo se conecta a Claude mediante MCP (<code>LeonardoMcp.exe</code>): las mismas herramientas, desde el programa que ya usas.</p></div>
+      <div class="card reveal"><div class="ico">🪟</div><h3>Más chats, más dibujos</h3><p>Abre varias ventanas de chat a la vez, cada una con su conversación, su modelo y su perfil, y elige para cada una sobre qué dibujo abierto trabajar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNZIONI ============ -->
+<section class="section" id="funzioni">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Funciones</span>
+      <h2>Todo el trabajo del patronista, <span class="grad-text">en un solo menú</span></h2>
+      <p>De la primera línea al archivo para la máquina de corte. Cada comando tiene su icono en el menú LEONARDO y también se puede teclear.</p>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">01 · PATRONES</span>
+        <h3>Caras, bandas, pinzas y tablas</h3>
+        <p>Rellenas una ventana y ves nacer la pieza en la vista previa. Cada medida se puede tomar del dibujo con un clic.</p>
+        <ul>
+          <li>Caras con radios y lados en arco, bandas a medida, pinzas y tablas.</li>
+          <li>Construcciones listas de laterales, fondos, fuelles y forros.</li>
+          <li>Piezas ya completas con pliegues, piquetes y nombres.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">DQ</span><span class="cmd">DQL</span><span class="cmd">DQF</span><span class="cmd">DQFM</span><span class="cmd">DQP</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>DQ · Dibujador de figuras cuadrangulares</em></div><img class="zoomable" loading="lazy" src="img/dq.png" alt="Ventana DQ: cara con anchos, altura y radios de los empalmes, con vista previa acotada" data-cap="DQ: il quadrante con raggi diversi in alto e in basso, quotato nell'anteprima."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">02 · TRAZADOS Y DESARROLLOS</span>
+        <h3>Tolvas, bolsos saco y superficies desarrolladas en plano</h3>
+        <p>Del fondo a la boca: Leonardo desarrolla la superficie que los une, con las generatrices reales y las medidas de control.</p>
+        <ul>
+          <li>Uniones entre dos figuras, piezas tubulares, asas en gajos, bolsillos insertados.</li>
+          <li>Desarrollo en plano de bandas 3D, conservando las longitudes reales.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">DQT</span><span class="cmd">UNROLLSWEEP6</span><span class="cmd">PASSANTE</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>DQT · Trazado</em></div><img class="zoomable" loading="lazy" src="img/dqt.png" alt="Ventana Trazado: unión entre un fondo redondo y una boca rectangular, desarrollada en una pieza" data-cap="DQT: raccordo fra un fondo tondo e una bocca rettangolare, sviluppato con le generatrici."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">03 · GUANTES</span>
+        <h3>El patrón del guante, a partir de las medidas de la mano</h3>
+        <p>Introduces las medidas o eliges la talla: Leonardo dibuja la palma y el dorso, el pulgar, las horquillas y los rombos, con costuras, pliegues y piquetes.</p>
+        <ul>
+          <li>Guante clásico, de dos piezas, deportivo y de conducción.</li>
+          <li>Seis tipos de pulgar y tabla de tallas de la empresa, con ajustes que se pueden guardar.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">DISEGNAGUANTI</span><span class="cmd">DG</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>DISEGNAGUANTI</em></div><img class="zoomable" loading="lazy" src="img/disegnaguanti.png" alt="Ventana Dibujar guantes con la mano de medida y las piezas del guante" data-cap="DISEGNAGUANTI: dalla mano di misura a tutti i pezzi del guanto."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">04 · CONTORNOS</span>
+        <h3>Contornos limpios, listos para el corte</h3>
+        <p>Una sola ventana revisa todo el dibujo: contornos abiertos, tramos sin unir, huecos, duplicados y sentido. Los sencillos se corrigen solos.</p>
+        <ul>
+          <li>Unión de los tramos en polilíneas cerradas, incluso sin PEDIT.</li>
+          <li>El mismo sentido para todos los contornos y nuevo punto de inicio.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">CONTROLLA_CONTORNI</span><span class="cmd">CATENA_UNISCI</span><span class="cmd">TROVA_GAP</span><span class="cmd">VERSO_UNIFORME</span><span class="cmd">SEMPLIFICA_CONTORNI</span><span class="cmd">Y</span><span class="cmd">PC</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>CONTROLLA_CONTORNI</em></div><img class="zoomable" loading="lazy" src="img/controlla_contorni.png" alt="Ventana Control de contornos con la lista de problemas encontrados" data-cap="CONTROLLA_CONTORNI: errori e avvisi del disegno, con un clic l'oggetto si accende."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">05 · PIQUETES</span>
+        <h3>Piquetes a medida, copiados y convertidos</h3>
+        <p>Pon los piquetes a una distancia exacta, trasládalos entre las piezas que se cosen y conviértelos para tu máquina.</p>
+        <ul>
+          <li>Formatos: piquete, piquete cortado, Mozart, punto Geber.</li>
+          <li>Piquetes cortados en el contorno en ocho formas, también redondeados.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">TACCA</span><span class="cmd">TACCA_DA_MISURA</span><span class="cmd">COPIA_TACCHE</span><span class="cmd">SOSTITUISCI_TACCHE</span><span class="cmd">METTI_V</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>METTI_V · Ajustes del piquete</em></div><img class="zoomable" loading="lazy" src="img/metti_v.png" alt="Ventana METTI_V: tipo de piquete, ancho y profundidad con vista previa" data-cap="METTI_V: tacca triangolare, rettangolare o semicircolare tagliata nel contorno."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">06 · DATOS DE LA PIEZA</span>
+        <h3>Nombre, material, operaciones y accesorios</h3>
+        <p>Cada pieza lleva consigo sus datos, elegidos de listas: viajan con el dibujo, sin archivos aparte.</p>
+        <ul>
+          <li>Base de datos de materiales con proveedor, precio, piel o rollo, color.</li>
+          <li>Mapa de colores por material o categoría, con leyenda.</li>
+          <li>Control de las piezas sin nombre o sin material.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">NOM</span><span class="cmd">MAT</span><span class="cmd">LAV</span><span class="cmd">ACC</span><span class="cmd">MAPPAMAT</span><span class="cmd">CONTROLLA</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>MAPPAMAT · Mapa de materiales</em></div><img class="zoomable" loading="lazy" src="img/mappamat.png" alt="Ventana Mapa de materiales con leyenda y piezas pendientes de corregir" data-cap="MAPPAMAT: i pezzi colorati per materiale, e in evidenza quelli da sistemare."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">07 · CORTE</span>
+        <h3>AAMA, ATOM, Comelz, Geber y Modaris</h3>
+        <p>De los patrones a los archivos para la máquina de corte, sin tocar el dibujo. Antes de generar, una ventana muestra errores y avisos: un clic te lleva a la pieza.</p>
+        <ul>
+          <li>DXF AAMA en un único archivo o un archivo por pieza, también para carpetas enteras.</li>
+          <li>Layouts ATOM con archivos <code>.lay</code>, <code>.die</code>, <code>.shc</code>.</li>
+          <li>Archivos Comelz <code>.cpz</code>, <code>.cmz</code> y proyectos <code>.cal</code> de Caligola.</li>
+          <li>DXF de otros CAD con casi 200 perfiles, de entrada y de salida.</li>
+          <li>Piquetes Geber, plantillas y conversión desde Modaris (Lectra).</li>
+        </ul>
+        <div class="cmds"><span class="cmd">AAMA</span><span class="cmd">AAMA_ESTRAI</span><span class="cmd">AAMA-BATCH</span><span class="cmd">ATOM-LAYOUT</span><span class="cmd">GEBER</span><span class="cmd">MODARIS-AAMA</span><span class="cmd">COMELZ-TUTTO</span><span class="cmd">CAD-IMPORTA</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>AAMA · Control de las piezas</em></div><img class="zoomable" loading="lazy" src="img/aama-controllo.png" alt="Ventana Control de piezas AAMA con errores y avisos" data-cap="AAMA: il controllo dei pezzi prima di creare i blocchi per la macchina da taglio."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">08 · NESTING</span>
+        <h3>Menos desperdicio en la mesa y en la piel</h3>
+        <p>Coloca las piezas para gastar menos material. Puedes probar todas las estrategias a la vez y quedarte con la mejor.</p>
+        <ul>
+          <li>Nesting sobre la forma real, con zonas prohibidas para defectos y pinzas de sujeción.</li>
+          <li>Optimización por tiempo y comparación entre 16 estrategias.</li>
+          <li>Las piezas originales se quedan donde están.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">NESTING_CONFRONTA</span><span class="cmd">NESTING-OTTIMIZZA</span><span class="cmd">NESTING-TRUESHAPE3</span><span class="cmd">NESTING-BESTFIT</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>NESTING_CONFRONTA</em></div><img class="zoomable" loading="lazy" src="img/nesting_confronta.png" alt="Ventana Comparación de nestings con 16 estrategias y vista previa de la mesa" data-cap="NESTING_CONFRONTA: 16 strategie a confronto, la migliore segnata con la stella."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">09 · CONSUMOS Y COSTES</span>
+        <h3>Consumos, coste del modelo y lista de materiales</h3>
+        <p>Calcula los consumos de piel, refuerzos, entretelas, forros y accesorios, con los desperdicios explicados paso a paso.</p>
+        <ul>
+          <li>Merma medida colocando las piezas sobre una piel de muestra, también con sus defectos.</li>
+          <li>Coste del modelo: materiales, accesorios, operaciones y costuras, con margen.</li>
+          <li>Documentos HTML, CSV y Excel, y la DIBA.</li>
+        </ul>
+        <div class="cmds"><span class="cmd">NOG</span><span class="cmd">COMPUTO_COSTI</span><span class="cmd">RIEPILOGO_MATERIALI</span><span class="cmd">DIBA</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>NOG · Resultados de los consumos</em></div><img class="zoomable" loading="lazy" src="img/nog-risultati.png" alt="Resultados del cálculo de consumos con tabla de piel, entretelas y forros" data-cap="NOG: consumi netti e lordi in dm² per pelle, tele e fodere, con lo sfrido."></div>
+    </div>
+
+    <div class="more-grid">
+      <div class="card reveal"><h3><span class="ico" style="margin:0">〰️</span>Offsets y costuras</h3><p>Líneas de costura de 2 a 10 mm, sentido del grano, offsets incrementales y offset de un solo tramo en cinco variantes.</p><div class="cmds"><span class="cmd">OFT_2…10</span><span class="cmd">OFI</span><span class="cmd">OFFSET_TRATTO</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">🖨️</span>Mesas y cortes en bruto</h3><p>El patrón listo para el plotter, también en A3, y los cortes en bruto con esquinas vivas o redondeadas.</p><div class="cmds"><span class="cmd">PRESTAMPA</span><span class="cmd">SBOZZO</span><span class="cmd">SBOZZO_RETT</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">📄</span>Fichas técnicas</h3><p>Fichas de las piezas con imágenes, en HTML interactivo y CSV, y fichas de accesorios y operaciones con sus costes.</p><div class="cmds"><span class="cmd">SCHEDAPRO</span><span class="cmd">SCHEDA-ACC</span><span class="cmd">SCHEDA-LAV</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">🔍</span>Busca patrones en el archivo</h3><p>Encuentra en todos los DWG de una carpeta las piezas iguales a un patrón, incluso giradas, en espejo o con un offset.</p><div class="cmds"><span class="cmd">CERCASAGOME3</span><span class="cmd">CS3</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">✏️</span>Formas y herramientas</h3><p>Óvalos, ovoides, elipses, cicloides, rectángulo áureo, escuadrado, rótulos rápidos y capas de corte con un clic.</p><div class="cmds"><span class="cmd">OVALE</span><span class="cmd">OVOLO</span><span class="cmd">CENTRO</span><span class="cmd">OUTCUT</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">🧵</span>Pasadores</h3><p>El desarrollo del pasador a partir de la vista lateral de la bandolera, con vista previa.</p><div class="cmds"><span class="cmd">PASSANTE</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICONE ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="icons-band reveal">
+      <div class="mosaic" aria-hidden="true"></div>
+      <div class="inner">
+        <span class="kicker">El menú LEONARDO</span>
+        <h2>Más de <span class="grad-text">350 comandos</span>, cada uno con su icono</h2>
+        <p>Menú y barras de herramientas organizados por fases de trabajo: Dibujo, Polilíneas, Offset, Piquetes, Materiales y Artículos, AAMA y Export, Consumos e Informes. Una guía en italiano explica cada comando.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLUSSO ============ -->
+<section class="section section-alt" id="flusso">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Flujo de trabajo</span>
+      <h2>Del patrón al corte <span class="grad-text">en 9 pasos</span></h2>
+      <p>El recorrido normal de un modelo en Leonardo.</p>
+    </div>
+    <div class="flow">
+      <div class="step reveal"><h3>Dibuja los patrones</h3><p>Formas básicas, caras, bandas, pinzas, trazados, pasadores, guantes.</p></div>
+      <div class="step reveal"><h3>Arregla los contornos</h3><p>Polilíneas cerradas, huecos localizados, todo revisado con <code>CONTROLLA_CONTORNI</code>.</p></div>
+      <div class="step reveal"><h3>Asigna las capas de corte</h3><p>Contorno exterior en <code>OUTCUT</code>, cortes interiores en <code>INTCUT</code>, repasos en <code>ENDCUT</code>.</p></div>
+      <div class="step reveal"><h3>Introduce los datos de la pieza</h3><p>Nombre, material, operaciones, accesorios. Después <code>CONTROLLA</code> y <code>MAPPAMAT</code>.</p></div>
+      <div class="step reveal"><h3>Pon los piquetes</h3><p>A medida, copiados entre las piezas que se cosen, o cortados en el contorno.</p></div>
+      <div class="step reveal"><h3>Offset, costuras, cortes en bruto</h3><p>Líneas de costura, sentido del grano, cortes en bruto y plantillas.</p></div>
+      <div class="step reveal"><h3>Prepara el corte</h3><p>DXF AAMA, layout ATOM o Geber, según tu máquina.</p></div>
+      <div class="step reveal"><h3>Imprime el patrón</h3><p><code>PRESTAMPA</code> y un nesting en la mesa.</p></div>
+      <div class="step reveal"><h3>Consumos y documentos</h3><p>Consumos, coste del modelo, fichas de las piezas y lista de materiales.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section" id="video">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Vídeo</span>
+      <h2>Mira a Leonardo <span class="grad-text">trabajando</span></h2>
+      <p>Vídeos cortos grabados en ZWCAD, sin audio. Elige un comando de la lista: al terminar pasa solo al siguiente.</p>
+    </div>
+    <div class="player reveal">
+      <div class="player-main">
+        <video id="pv" controls muted playsinline preload="metadata"></video>
+        <div class="player-cap"><b id="pvTitolo"></b><span id="pvTesto"></span><em id="pvNum"></em></div>
+      </div>
+      <ol class="playlist" id="playlist"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERIA ============ -->
+<section class="section" id="galleria" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Galería</span>
+      <h2>Leonardo <span class="grad-text">en acción</span></h2>
+      <p>Las ventanas de los comandos tal como las ves en el CAD. Toca una imagen para ampliarla.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ COMPATIBILITÀ ============ -->
+<section class="section section-alt" id="compatibilita">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Compatibilidad</span>
+      <h2>Funciona con <span class="grad-text">tu CAD</span></h2>
+      <p>Windows 10 o posterior, 64 bits. El mismo menú y los mismos comandos en ZWCAD y en AutoCAD.</p>
+    </div>
+    <div class="compat">
+      <div class="card reveal">
+        <h3 style="margin-bottom:.6rem">CAD compatibles</h3>
+        <table class="cad-table">
+          <thead><tr><th>Programa</th><th>Versiones</th><th>Idioma del CAD</th></tr></thead>
+          <tbody>
+            <tr><td><b>ZWCAD</b></td><td>2015+ · 2017 · 2018 · 2026 · 2027</td><td>IT · EN · FR</td></tr>
+            <tr><td><b>ZWCAD</b></td><td>2019 · 2020 · 2021 · 2022 · 2023 · 2024 · 2025</td><td>IT · EN · FR · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2018</td><td>IT · EN · FR · ES · ZH · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2022</td><td>IT · EN · FR · ES · DE · PT · ZH · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2023 · 2024 · 2025 · 2026</td><td>IT · EN · FR · ES · DE · ZH · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2027</td><td>IT · EN · FR · DE · ZH · RU</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem;font-size:.92rem">Un único instalador para las 19 versiones: en la primera página eliges el programa y el idioma, y te indica qué CAD tienes en el PC. En AutoCAD 2018, 2022, 2023 y 2024 los módulos usan .NET Framework 4.8, así que ahí no hace falta el runtime .NET 10.</p>
+        <h3 style="margin:1.6rem 0 .6rem">Idiomas de Leonardo</h3>
+        <p style="font-size:.95rem">Leonardo se instala sobre el CAD en italiano, inglés o francés, y en muchos años también sobre el CAD en ruso, español, alemán, portugués o chino (ver la tabla). En todas las versiones habla nueve idiomas, en los menús, los comandos, las peticiones, los mensajes y las ventanas: los idiomas que el CAD no tiene se usan sobre el CAD en inglés. Con <code>LEO_LINGUA</code> cambias de idioma cuando quieras.</p>
+        <div class="fmt">
+          <span><b>Italiano</b></span>
+          <span><b>English</b></span>
+          <span><b>Français</b></span>
+          <span><b>Español</b></span>
+          <span><b>Deutsch</b></span>
+          <span><b>Português</b></span>
+          <span><b>中文</b></span>
+          <span><b>Shqip</b></span>
+          <span><b>Русский</b></span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:.6rem">Archivos y máquinas</h3>
+        <p style="font-size:.95rem">Lee y escribe los formatos que ya usas en el taller.</p>
+        <div class="fmt">
+          <span><b>DWG / DXF</b> dibujos</span>
+          <span><b>DXF AAMA</b> y ASTM D6673</span>
+          <span><b>Excel</b> XLS / XLSX</span>
+          <span><b>HTML / CSV</b> fichas y consumos</span>
+        </div>
+        <p style="font-size:.95rem;margin-top:1rem">Máquinas de corte</p>
+        <div class="fmt">
+          <span><b>Comelz</b> .cpz .cmz (CM44, P44)</span>
+          <span><b>ATOM</b> .lay .die .shc</span>
+          <span><b>Teseo</b></span>
+          <span><b>Elitron</b></span>
+          <span><b>Lectra</b></span>
+          <span><b>Gerber</b> piquetes</span>
+          <span><b>Mozart</b> piquetes</span>
+        </div>
+        <p style="font-size:.95rem;margin-top:1rem">Programas para importar y exportar, con casi 200 perfiles DXF listos</p>
+        <div class="fmt">
+          <span><b>AAMA</b> 292</span>
+          <span><b>ASTM D6673</b></span>
+          <span><b>Assyst</b></span>
+          <span><b>ATOM</b> .lay .die .shc</span>
+          <span><b>Calcad</b></span>
+          <span><b>Caligola</b> .cal</span>
+          <span><b>Comelz</b> .cpz .cmz</span>
+          <span><b>CorelDRAW</b></span>
+          <span><b>Crispin</b></span>
+          <span><b>Elitron</b></span>
+          <span><b>Gerber</b></span>
+          <span><b>Inescop</b></span>
+          <span><b>Lectra</b> Modaris</span>
+          <span><b>Mozart</b></span>
+          <span><b>Naxos</b></span>
+          <span><b>Nortile</b></span>
+          <span><b>Parmel</b></span>
+          <span><b>Rhinoceros</b></span>
+          <span><b>Romans CAD</b></span>
+          <span><b>Shoemaster</b></span>
+          <span><b>Sipeco</b></span>
+          <span><b>Teseo</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHI SONO ============ -->
+<section class="section section-alt" id="chi">
+  <div class="container">
+    <div class="about">
+      <div class="about-card reveal">
+        <img src="img/logo.png" alt="">
+        <h3>Leonardo Guasqui</h3>
+        <p>Creador y desarrollador<br>Montespertoli, Toscana</p>
+      </div>
+      <div class="about-text reveal">
+        <span class="kicker">Quién está detrás</span>
+        <h2>Un proyecto personal, <span class="grad-text">nacido del patronaje</span></h2>
+        <p>Leonardo es un proyecto personal mío, nacido de mi experiencia en el patronaje de la marroquinería de lujo. Cada comando responde a un problema típico del trabajo de patronaje: una operación que lleva horas, un archivo que la máquina de corte no lee, un consumo que hay que recalcular a mano.</p>
+        <p>El proyecto ha crecido comando a comando, primero en AutoLISP y hoy en módulos .NET, siempre con el mismo objetivo: que el patronista trabaje en el modelo, no en el CAD.</p>
+        <ul class="timeline">
+          <li><b>Los orígenes</b>: autodidacta, desde los primeros programas en Visual Basic hasta la electrónica y los microcontroladores.</li>
+          <li><b>Desde 2017</b>: mis programas para la marroquinería, conectados a las máquinas de corte. Nace Leonardo.</li>
+          <li><b>Hoy</b>: Leonardo en ZWCAD y AutoCAD.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>¿Con qué CAD funciona Leonardo?</summary><p>Con 19 versiones: ZWCAD 2015+ y de la 2017 a la 2027, AutoCAD 2018 y de la 2022 a la 2027, en Windows 10 o posterior de 64 bits. Funciona sobre el CAD en italiano, inglés o francés, y en muchos años también en ruso, español, alemán, portugués o chino; Leonardo habla nueve idiomas en todas las versiones. Menú, iconos y comandos son los mismos en los dos programas.</p></details>
+      <details><summary>¿Qué es el asistente IA?</summary><p>Un chat dentro del CAD (comando <code>LEO_IA</code>): preguntas en tu idioma y el asistente lee el dibujo, mira las piezas, las compara y, si le das permiso, ejecuta los comandos de Leonardo pidiéndote confirmación. Tú eliges el proveedor de IA y usas tu propia clave; también se conecta a Claude vía MCP. Está disponible para todas las versiones: ZWCAD 2015+ y 2017–2027, AutoCAD 2018 y 2022–2027.</p></details>
+      <details><summary>¿Cómo se instala?</summary><p>Con un instalador único: en la primera página eliges en qué programa instalar, entre 19 versiones (AutoCAD 2018 y 2022–2027, ZWCAD 2015+ y 2017–2027), y el idioma; también te indica qué CAD están instalados en el PC. Después localiza dónde está instalado el CAD, hace una copia de seguridad de los archivos que sustituye y coloca menú, iconos, bloques y listas. Al arrancar el CAD los comandos ya están listos.</p></details>
+      <details><summary>Vengo de Mozart o de otro programa: ¿cuánto tardo en aprender?</summary><p>Poco. Quien viene de Mozart reencuentra sus piquetes y los convierte con un comando. El menú está organizado por fases de trabajo y la guía en italiano explica cada comando con sus ventanas.</p></details>
+      <details><summary>¿Puedo usar mis dibujos actuales?</summary><p>Sí: Leonardo trabaja con archivos DWG y DXF normales. También convierte los archivos Modaris, lee y escribe los archivos Comelz y Caligola y los DXF de los otros CAD más usados, y los piquetes de los formatos más habituales.</p></details>
+      <details><summary>¿Qué tiene de más respecto a otros programas?</summary><p>Leonardo no es un CAD aparte: trabaja dentro de ZWCAD y AutoCAD, sobre DWG y DXF normales, así que no cambias de programa ni de formato. Ha nacido de la experiencia en el patronaje de marroquinería y cubre todo el recorrido, del dibujo a la máquina:</p><ul style="padding:0 20px 18px 40px;color:var(--text2)"><li><b>Patronaje</b>: caras, bandas, fuelles, trazados y desarrollos, guantes, piquetes en 8 formas y las construcciones clásicas del manual de patronaje de bolsos.</li><li><b>Datos de la pieza en el dibujo</b>: nombre, material, operaciones y accesorios viajan con el patrón, sin archivos aparte.</li><li><b>Consumos y costes</b>: <code>NOG</code> calcula consumos y desperdicios paso a paso, también medidos sobre una piel de muestra con defectos; después, coste del modelo, fichas técnicas y lista de materiales en Excel.</li><li><b>Corte</b>: archivos para Comelz, ATOM, Teseo, Elitron, Lectra, Gerber y AAMA, además de importación y exportación con los CAD de patronaje más usados; nesting con 16 estrategias para comparar.</li><li><b>Asistente IA</b> dentro del CAD, que lee el dibujo y ejecuta los comandos con tu confirmación.</li><li><b>Ecosistema plotter</b>: con <a href="printserver.html">Plotter Print Server</a> los archivos de corte van a una carpeta y de ahí a una cola con prioridad para cada plotter; el archivo se adapta a la máquina (HP-GL, GP-GL, DMPL), con correcciones de corte, archivo histórico y reimpresión, y la cola se controla también desde el navegador de otro PC de la red.</li></ul></details>
+      <details><summary>¿Funciona con mi máquina de corte?</summary><p>Leonardo genera el DXF AAMA que lee la mayoría de las máquinas, los archivos para Comelz y ATOM y los formatos para Teseo, Elitron, Lectra, Gerber y Mozart, con configuraciones de capas y colores para cada máquina. Si tienes dudas, envíame un archivo de ejemplo.</p></details>
+      <details><summary>¿Qué soporte recibo?</summary><p>Soporte por email con respuesta en 24 horas, la guía completa en italiano y las actualizaciones incluidas en la licencia.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="section section-alt" id="contatti">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Contacto</span>
+      <h2>Hablemos</h2>
+      <p>Preguntas sobre el programa: escríbeme.</p>
+    </div>
+    <div class="contact">
+      <div class="card reveal"><div class="ico">✉️</div><h3>Email</h3><a href="mailto:leonardo@guasqui.it">leonardo@guasqui.it</a></div>
+      <div class="card reveal"><div class="ico">🌐</div><h3>Web</h3><a href="https://www.guasqui.it" target="_blank" rel="noopener">www.guasqui.it</a></div>
+      <div class="card reveal"><div class="ico">💬</div><h3>Soporte</h3><span>Respuesta en 24 horas</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">Leonardo Pattern Design</a>
+    <span>© 2026 Leonardo Guasqui · versión 5.3 · ZWCAD y AutoCAD son marcas de sus respectivos propietarios</span>
+    <a href="#top">↑ Volver arriba</a>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+// Galleria: elenco scritto qui, così funziona anche aprendo il file dal disco (niente fetch).
+// Per aggiungere un'immagine: mettila in img/ e aggiungi una riga.
+var GALLERIA = [
+  ["dqt.png","Trazado","DQT · unión entre fondo redondo y boca rectangular"],
+  ["dq.png","Cara","DQ · cara con radios y medidas"],
+  ["disegnaguanti.png","Guantes","DISEGNAGUANTI · de la mano a las piezas"],
+  ["passante.png","Pasador","PASSANTE · desarrollo desde la vista lateral"],
+  ["controlla_contorni.png","Control de contornos","CONTROLLA_CONTORNI · errores y avisos"],
+  ["offset_tratto.png","Offset de un tramo","OFFSET_TRATTO · cinco variantes"],
+  ["metti_v.png","Piquetes en el contorno","METTI_V · tipo, ancho, profundidad"],
+  ["mappamat.png","Mapa de materiales","MAPPAMAT · leyenda y piezas por corregir"],
+  ["aama-controllo.png","Control AAMA","AAMA · errores antes de crear los bloques"],
+  ["atom-layout.png","Layout ATOM","ATOM-DATI · hoja y material"],
+  ["nesting_confronta.png","Comparación de nestings","NESTING_CONFRONTA · 16 estrategias"],
+  ["nog-risultati.png","Consumos","NOG · piel, entretelas y forros en dm²"],
+  ["computo_costi.png","Coste del modelo","COMPUTO_COSTI · materiales y operaciones"],
+  ["schedapro.png","Ficha de las piezas","SCHEDAPRO · HTML, CSV, imágenes"],
+  ["cercasagome3.png","Buscar patrones","CERCASAGOME3 · piezas iguales en el archivo"]
+];
+// Video: metti file.mp4 e file.jpg (copertina) in video/ e aggiungi una riga ["file.mp4","Leyenda"].
+var VIDEO = [
+  ["dq.mp4","DQ · de la cara a la pieza: radios, lados en arco, vista previa y Dibujar"],
+  ["dqf.mp4","DQF · la banda que rodea la cara, dividida en sus tramos"],
+  ["contorni.mp4","CONTROLLA_CONTORNI · huecos, duplicados y objetos sin unir, corregidos con un clic"],
+  ["dati.mp4","NUM, NOM, MAT y MAPPAMAT · artículo, nombre y material a las piezas, y luego el mapa de colores"],
+  ["tacche.mp4","INSERISCI_TACCA, COPIA_TACCHE y METTI_V · piquetes de la cara a la banda, y luego cortados en V"],
+  ["nesting.mp4","NESTING_CONFRONTA · 17 estrategias comparadas, la mejor va a la mesa"],
+  ["consumi.mp4","NOG · consumos de piel, entretelas y forros para 15 piezas, con el documento de resultados"],
+  ["aama.mp4","AAMA y AAMA_ESTRAI · las piezas se convierten en bloques AAMA y después en un DXF para el corte"]
+];
+
+(function(){
+  var gal = document.getElementById('gallery');
+  GALLERIA.forEach(function(g){
+    var b = document.createElement('button');
+    b.className = 'g-item reveal';
+    b.type = 'button';
+    b.innerHTML = '<div class="thumb"><img loading="lazy" src="img/'+g[0]+'" alt="'+g[1]+'"></div><div class="cap"><b>'+g[1]+'</b><span>'+g[2]+'</span></div>';
+    b.dataset.src = 'img/'+g[0];
+    b.dataset.cap = g[1]+' · '+g[2];
+    gal.appendChild(b);
+  });
+  // lettore video: "COMANDI · testo" diventa titolo e descrizione
+  var pv = document.getElementById('pv'), lista = document.getElementById('playlist'), bottoni = [], corrente = 0;
+  function mmss(s){ s = Math.round(s); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+  function parti(v){ var p = v[1].split(' · '); return {titolo:p[0], testo:p.slice(1).join(' · ')}; }
+  function scegli(i, parti_subito){
+    corrente = i;
+    var v = VIDEO[i], p = parti(v);
+    pv.src = 'video/'+v[0];
+    pv.poster = 'video/'+v[0].replace(/\.mp4$/,'.jpg');
+    document.getElementById('pvTitolo').textContent = p.titolo;
+    document.getElementById('pvTesto').textContent = p.testo;
+    document.getElementById('pvNum').textContent = (i+1)+' de '+VIDEO.length;
+    bottoni.forEach(function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    if (parti_subito) { var pr = pv.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  }
+  VIDEO.forEach(function(v, i){
+    var p = parti(v), li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<img loading="lazy" alt="" src="video/'+v[0].replace(/\.mp4$/,'.jpg')+'"><span><span class="t"></span><span class="d"></span></span>';
+    b.querySelector('.t').textContent = p.titolo;
+    b.querySelector('.d').textContent = p.testo;
+    b.addEventListener('click', function(){
+      scegli(i, true);
+      // sul telefono l'elenco è sotto il filmato: si torna al filmato
+      var r = pv.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > innerHeight) pv.scrollIntoView({block:'center'});
+    });
+    li.appendChild(b); lista.appendChild(li); bottoni.push(b);
+    // durata accanto al testo, letta dal file
+    var m = document.createElement('video');
+    m.preload = 'metadata';
+    m.addEventListener('loadedmetadata', function(){ b.querySelector('.d').textContent = mmss(m.duration)+' · '+p.testo; });
+    m.src = 'video/'+v[0];
+  });
+  pv.addEventListener('ended', function(){ if (corrente < VIDEO.length-1) scegli(corrente+1, true); });
+  if (VIDEO.length) scegli(0, false); else document.getElementById('video').style.display = 'none';
+
+  // lightbox su galleria e schermate
+  var items = [];
+  document.querySelectorAll('.g-item, img.zoomable').forEach(function(el){
+    var src = el.dataset.src || el.getAttribute('src');
+    var cap = el.dataset.cap || el.getAttribute('alt') || '';
+    var i = items.length;
+    items.push({src:src, cap:cap});
+    el.addEventListener('click', function(){ open(i); });
+  });
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), cur = 0;
+  function show(){ lbImg.src = items[cur].src; lbImg.alt = items[cur].cap; lbCap.textContent = items[cur].cap; }
+  function open(i){ cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('lbClose').focus(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function step(d){ cur = (cur + d + items.length) % items.length; show(); }
+  document.getElementById('lbClose').onclick = close;
+  document.getElementById('lbPrev').onclick = function(){ step(-1); };
+  document.getElementById('lbNext').onclick = function(){ step(1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+
+  // menu su telefono
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var o = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', o);
+    burger.textContent = o ? '✕' : '☰';
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){
+    menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); burger.textContent = '☰';
+  }); });
+
+  // comparsa allo scorrimento
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  } else {
+    els.forEach(function(e){ e.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

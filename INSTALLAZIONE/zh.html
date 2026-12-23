@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Pattern Design | ZWCAD 与 AutoCAD 上的皮具制版 CAD</title>
+<link rel="alternate" hreflang="it" href="https://www.guasqui.it/">
+<link rel="alternate" hreflang="en" href="https://www.guasqui.it/en.html">
+<link rel="alternate" hreflang="fr" href="https://www.guasqui.it/fr.html">
+<link rel="alternate" hreflang="es" href="https://www.guasqui.it/es.html">
+<link rel="alternate" hreflang="de" href="https://www.guasqui.it/de.html">
+<link rel="alternate" hreflang="pt" href="https://www.guasqui.it/pt.html">
+<link rel="alternate" hreflang="zh" href="https://www.guasqui.it/zh.html">
+<link rel="alternate" hreflang="sq" href="https://www.guasqui.it/sq.html">
+<link rel="alternate" hreflang="ru" href="https://www.guasqui.it/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://www.guasqui.it/">
+
+
+
+
+<meta name="description" content="Leonardo Pattern Design:面向皮具版师的 350 多个命令,支持 ZWCAD 2015+ 和 2017-2027、AutoCAD 2018 和 2022-2027,九种语言。版片、刀口、排料、AAMA、ATOM、用料、DIBA。">
+<meta property="og:title" content="Leonardo Pattern Design">
+<meta property="og:description" content="让你的包袋成形的 CAD,从绘图到裁切。ZWCAD 2015+ 和 2017-2027,AutoCAD 2018 和 2022-2027。">
+<meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b0f1a; --card:#111726; --card2:#151c2e; --line:rgba(255,255,255,.08);
+  --text:#e9edf5; --text2:#aab3c5; --text3:#7d879b;
+  --cyan:#22d3ee; --blue:#3b82f6; --violet:#8b5cf6; --green:#34d399; --amber:#fbbf24;
+  --grad:linear-gradient(100deg,#22d3ee 0%,#3b82f6 50%,#8b5cf6 100%);
+  --r:16px; --shadow:0 20px 60px rgba(0,0,0,.45);
+  --head:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.2;letter-spacing:-.01em}
+code,.cmd{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:.8rem}
+.section{padding:96px 0}
+.section-alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:720px;margin:0 auto 56px;text-align:center}
+.section-head h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:.8rem}
+.section-head p{color:var(--text2);font-size:1.06rem}
+
+/* ---------- bottoni ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:600;font-size:.98rem;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(59,130,246,.35)}
+.btn-grad:hover{box-shadow:0 12px 40px rgba(139,92,246,.45)}
+.btn-ghost{border-color:rgba(255,255,255,.18);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,10,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);font-family:var(--head);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.7rem;color:var(--text3);letter-spacing:.06em;margin-top:-3px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{color:var(--text2);font-size:.92rem;font-weight:500;padding:.45rem .7rem;border-radius:8px}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06);text-decoration:none}
+.nav-links .btn{padding:.55rem 1rem;font-size:.9rem;color:#fff;margin-left:6px}
+.nav-links .btn:hover{background:var(--grad)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:44px;height:40px;font-size:1.25rem;cursor:pointer}
+@media (max-width:1360px){
+  .burger{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:#070a12;border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5);max-height:calc(100vh - 64px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.85rem .6rem;font-size:1rem;border-bottom:1px solid var(--line);border-radius:0}
+  .nav-links .btn{margin:14px 0 0;justify-content:center;border-radius:999px;border-bottom:0}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:140px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:900px;background:
+  radial-gradient(600px 380px at 15% 20%,rgba(34,211,238,.16),transparent 70%),
+  radial-gradient(640px 420px at 85% 10%,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(180deg,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:48px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font-size:.8rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text2)}
+.pill b{color:var(--cyan);font-weight:600}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;margin-bottom:20px}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:560px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-shot{position:relative}
+.hero-shot{max-width:540px;margin:0 auto;width:100%}
+.mascot{width:100%;height:auto;border-radius:50%;aspect-ratio:1/1;object-fit:cover;object-position:42% 50%;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 71%);filter:drop-shadow(0 0 40px rgba(59,130,246,.35));animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border-radius:12px;background:rgba(17,23,38,.92);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.82rem;font-weight:600;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.c1{top:8%;right:0}.chip.c2{top:52%;left:-6px}.chip.c3{bottom:6%;right:6%}
+@media (max-width:900px){
+  .hero{padding:110px 0 60px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-shot{max-width:380px}
+  .chip.c2{left:0}
+}
+
+/* ---------- finestra (cornice delle schermate) ---------- */
+.window{background:#f3f4f6;border-radius:12px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06)}
+.window-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e5e7eb;border-bottom:1px solid #d1d5db}
+.window-bar span{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.window-bar span:nth-child(1){background:#f87171}.window-bar span:nth-child(2){background:#fbbf24}.window-bar span:nth-child(3){background:#34d399}
+.window-bar em{margin-left:8px;font-style:normal;font-size:.75rem;color:#4b5563;font-family:ui-monospace,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.window img{width:100%;height:auto;background:#fff}
+.zoomable{cursor:zoom-in}
+
+/* ---------- numeri ---------- */
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--bg);padding:26px 18px;text-align:center}
+.stat strong{display:block;font-family:var(--head);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.stat span{color:var(--text3);font-size:.9rem}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
+
+/* ---------- novità ---------- */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .2s,border-color .2s,background .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35);background:var(--card2)}
+.card h3{font-size:1.12rem;margin-bottom:.5rem}
+.card p{color:var(--text2);font-size:.96rem}
+.card .tag-new{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b1220;background:var(--grad);padding:.2rem .55rem;border-radius:6px;margin-bottom:.9rem}
+.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);margin-bottom:1rem}
+@media (max-width:960px){.news-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.news-grid{grid-template-columns:1fr}}
+
+/* ---------- assistente IA ---------- */
+.section-ia{background:radial-gradient(900px 420px at 85% 0%,rgba(139,92,246,.16),transparent 70%),radial-gradient(700px 380px at 0% 100%,rgba(34,211,238,.10),transparent 70%)}
+.ia-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:40px}
+.ia-text p{color:var(--text2);margin-bottom:1rem;font-size:1.03rem}
+.ia-text .avail{display:inline-block;font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:10px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);color:var(--text)}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.chat-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--text3)}
+.chat-bar b{color:var(--text);font-family:var(--head)}
+.chat-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:.65rem .9rem;border-radius:14px;font-size:.93rem;line-height:1.45}
+.msg.u{align-self:flex-end;background:rgba(59,130,246,.22);border:1px solid rgba(59,130,246,.35)}
+.msg.a{align-self:flex-start;background:var(--card2);border:1px solid var(--line);color:var(--text2)}
+.msg.a code{font-size:.85em}
+.chat-note{padding:0 16px 14px;font-size:.75rem;color:var(--text3)}
+@media (max-width:900px){.ia-grid{grid-template-columns:1fr}}
+
+/* ---------- funzioni ---------- */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:44px 0}
+.feat+.feat{border-top:1px solid var(--line)}
+.feat.rev .feat-text{order:2}
+.feat-num{font-family:var(--head);font-weight:800;font-size:.85rem;color:var(--violet);letter-spacing:.1em}
+.feat h3{font-size:clamp(1.35rem,2.6vw,1.8rem);margin:.4rem 0 .8rem}
+.feat p{color:var(--text2);margin-bottom:.9rem}
+.feat ul{list-style:none;margin:0 0 1rem}
+.feat li{position:relative;padding-left:1.5rem;color:var(--text2);margin:.35rem 0;font-size:.97rem}
+.feat li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+.cmds{display:flex;flex-wrap:wrap;gap:6px}
+.cmd{font-size:.76rem;padding:.2rem .5rem;border-radius:6px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#c4b5fd}
+@media (max-width:900px){
+  .feat{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px 0}
+  .feat.rev .feat-text{order:0}
+}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.more-grid .card h3{display:flex;align-items:center;gap:.6rem}
+.more-grid .card p{margin-bottom:.9rem}
+@media (max-width:960px){.more-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.more-grid{grid-template-columns:1fr}}
+
+/* ---------- flusso ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:passo}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px 70px}
+.step::before{counter-increment:passo;content:counter(passo);position:absolute;left:20px;top:22px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:var(--head);font-weight:800;background:var(--grad);color:#fff}
+.step h3{font-size:1.02rem;margin-bottom:.35rem}
+.step p{font-size:.92rem;color:var(--text2)}
+@media (max-width:960px){.flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.flow{grid-template-columns:1fr}}
+
+/* ---------- galleria ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:zoom-in;transition:transform .2s,border-color .2s;text-align:left;color:inherit;font:inherit;padding:0}
+.g-item:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35)}
+.g-item .thumb{aspect-ratio:16/10;background:#f3f4f6;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.g-item .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.g-item .cap{padding:14px 16px}
+.g-item .cap b{display:block;font-family:var(--head);font-size:.98rem;margin-bottom:.15rem}
+.g-item .cap span{font-size:.86rem;color:var(--text3)}
+@media (max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
+/* lettore video: filmato grande + elenco dei comandi */
+.player{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.player-main{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.player-main video{width:100%;display:block;background:#000;aspect-ratio:1280/974}
+.player-cap{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:14px 18px;flex-wrap:wrap}
+.player-cap b{font-family:var(--head);font-size:1.08rem}
+.player-cap span{color:var(--text2);font-size:.94rem;flex:1 1 260px}
+.player-cap em{font-style:normal;font-size:.8rem;color:var(--text3)}
+.playlist{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:640px;overflow-y:auto;padding-right:4px}
+.playlist button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.playlist button:hover{border-color:rgba(34,211,238,.35);background:var(--card2)}
+.playlist button.on{border-color:rgba(34,211,238,.7);background:var(--card2);box-shadow:inset 3px 0 0 #22d3ee}
+.playlist img{width:96px;aspect-ratio:1280/974;object-fit:cover;border-radius:8px;display:block;background:#000}
+.playlist .t{display:block;font-weight:600;font-size:.92rem;line-height:1.3}
+.playlist .d{display:block;font-size:.78rem;color:var(--text3);margin-top:2px}
+@media (max-width:900px){.player{grid-template-columns:1fr}.playlist{max-height:none;padding-right:0}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,5,10,.92);display:none;align-items:center;justify-content:center;padding:56px 16px 24px;flex-direction:column;gap:14px}
+.lb.open{display:flex}
+.lb img{max-width:min(1300px,100%);max-height:calc(100vh - 140px);border-radius:10px;background:#fff;box-shadow:var(--shadow);object-fit:contain}
+.lb p{color:var(--text2);text-align:center;max-width:800px;font-size:.95rem}
+.lb-btn{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.lb-btn:hover{background:rgba(255,255,255,.16)}
+.lb-close{top:12px;right:14px}.lb-prev{left:14px;top:50%}.lb-next{right:14px;top:50%}
+@media (max-width:620px){.lb-prev,.lb-next{top:auto;bottom:14px}}
+
+/* ---------- icone ---------- */
+.icons-band{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#0e1320}
+.icons-band .mosaic{position:absolute;inset:0;background:url("img/icone.png") center/720px auto repeat;opacity:.22;filter:saturate(1.1)}
+.icons-band .mosaic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,19,32,.55) 0%,rgba(14,19,32,.95) 70%)}
+.icons-band .inner{position:relative;padding:72px 24px;text-align:center}
+.icons-band h2{font-size:clamp(1.6rem,3.6vw,2.5rem);margin-bottom:.8rem}
+.icons-band p{color:var(--text2);max-width:640px;margin:0 auto}
+
+/* ---------- compatibilità ---------- */
+.compat{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cad-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.cad-table th,.cad-table td{padding:.7rem .4rem;border-bottom:1px solid var(--line);text-align:left}
+.cad-table th{color:var(--text3);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.cad-table td:last-child{text-align:right}
+.ok{display:inline-block;padding:.15rem .55rem;border-radius:6px;font-size:.78rem;font-weight:600;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin-top:.4rem}
+.fmt span{padding:.4rem .75rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.88rem;color:var(--text2)}
+.fmt span b{color:var(--text)}
+@media (max-width:860px){.compat{grid-template-columns:1fr}}
+
+/* ---------- licenza ---------- */
+.lic{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px}
+@media (max-width:860px){.lic{grid-template-columns:1fr}}
+
+/* ---------- prezzi ---------- */
+.pricing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;max-width:780px;margin:0 auto}
+.price{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 22px}
+.price.best{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 18px 50px rgba(59,130,246,.18)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;padding:.25rem .8rem;border-radius:999px;white-space:nowrap}
+.price h3{font-size:1.1rem;margin-bottom:.3rem}
+.price .for{color:var(--text3);font-size:.88rem;min-height:2.6em}
+.price .val{font-family:var(--head);font-size:2.2rem;font-weight:800;margin:.9rem 0 .1rem}
+.price .val small{font-size:.95rem;font-weight:500;color:var(--text3)}
+.price .note{font-size:.84rem;color:var(--green);min-height:1.4em}
+.price ul{list-style:none;margin:1rem 0 1.4rem;flex:1}
+.price li{padding:.38rem 0 .38rem 1.5rem;position:relative;font-size:.93rem;color:var(--text2);border-bottom:1px dashed rgba(255,255,255,.06)}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:700}
+.price .btn{justify-content:center}
+.price-foot{text-align:center;color:var(--text3);font-size:.9rem;margin-top:24px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border-radius:var(--r);background:linear-gradient(100deg,rgba(34,211,238,.10),rgba(139,92,246,.14));border:1px solid rgba(139,92,246,.35)}
+.buy b{display:block;font-family:var(--head);font-size:1.15rem;margin-bottom:.2rem}
+.buy span{color:var(--text2);font-size:.94rem}
+.buy-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:620px){.pricing{grid-template-columns:1fr;row-gap:30px}}
+
+.trial{margin-top:56px;text-align:center;padding:48px 24px;border-radius:22px;background:radial-gradient(500px 220px at 20% 0%,rgba(34,211,238,.16),transparent 70%),radial-gradient(500px 220px at 80% 100%,rgba(139,92,246,.18),transparent 70%),var(--card);border:1px solid var(--line)}
+.trial h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:.7rem}
+.trial p{color:var(--text2);max-width:620px;margin:0 auto 1.6rem}
+
+/* ---------- chi sono ---------- */
+.about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;text-align:center}
+.about-card img{width:120px;height:120px;border-radius:28px;margin:0 auto 1rem}
+.about-card h3{font-size:1.2rem}
+.about-card p{color:var(--text3);font-size:.92rem}
+.about-text p{color:var(--text2);margin-bottom:1rem;font-size:1.03rem}
+.about-text h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:1rem}
+.timeline{list-style:none;margin-top:1.4rem;border-left:2px solid rgba(139,92,246,.4);padding-left:22px}
+.timeline li{position:relative;margin-bottom:1.1rem;color:var(--text2);font-size:.96rem}
+.timeline li::before{content:"";position:absolute;left:-29px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.timeline b{color:var(--text)}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--cyan);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--text2)}
+
+/* ---------- contatti / footer ---------- */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact .card{text-align:center}
+.contact .ico{margin:0 auto 1rem}
+.contact a,.contact span{font-weight:600}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-size:.88rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.foot .brand{font-size:1rem}
+
+/* ---------- comparsa ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.g-item{transition:none}
+  .mascot{animation:none}
+}
+.nav-links a{white-space:nowrap;padding:.45rem .55rem}.lang-sel{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;font:inherit;font-size:.88rem;margin-left:6px;cursor:pointer}.lang-sel option{background:#070a12;color:#fff}@media (max-width:980px){.lang-li{padding:.6rem}.lang-sel{margin:0;width:100%}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Leonardo Pattern Design,返回顶部">
+      <img src="img/logo.png" alt="">
+      <span>Leonardo<small>PATTERN DESIGN</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#novita">新功能</a></li>
+      <li><a href="#ia">AI 助手</a></li>
+      <li><a href="#funzioni">功能</a></li>
+      <li><a href="#flusso">流程</a></li>
+      <li><a href="#video">视频</a></li>
+      <li><a href="#galleria">图库</a></li>
+      <li><a href="#compatibilita">兼容性</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="printserver.html">Print server</a></li>
+      <li><a href="#contatti">联系方式</a></li>
+      <li class="lang-li"><select class="lang-sel" aria-label="Lingua / Language" onchange="location.href=this.value"><option value="index.html" lang="it">Italiano</option><option value="en.html" lang="en">English</option><option value="fr.html" lang="fr">Français</option><option value="es.html" lang="es">Español</option><option value="de.html" lang="de">Deutsch</option><option value="pt.html" lang="pt">Português</option><option value="zh.html" lang="zh" selected>中文</option><option value="sq.html" lang="sq">Shqip</option><option value="ru.html" lang="ru">Русский</option></select></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="pills">
+          <span class="pill">版本 <b>5.3</b></span>
+          <span class="pill"><b>ZWCAD</b> 2015+、2017–2027 · <b>AutoCAD</b> 2018、2022–2027</span>
+          <span class="pill">超过 <b>350</b> 个命令</span>
+          <a class="pill" href="#ia">全新:<b>AI 助手</b></a>
+        </div>
+        <h1>让你的包袋成形的 CAD,<span class="grad-text">从绘图到裁切。</span></h1>
+        <p class="hero-sub">Leonardo Pattern Design 是面向皮具制版的 ZWCAD 和 AutoCAD 插件。绘制版片、打刀口、录入部件数据、准备裁切、计算用料和成本,全程无需离开 CAD。</p>
+        <div class="hero-cta">
+          <a class="btn btn-grad" href="#video">▶ 观看视频</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <span class="chip c1"><i style="background:var(--cyan)"></i>版片实时预览</span>
+        <span class="chip c2"><i style="background:var(--violet)"></i>8 种刀口形状</span>
+        <span class="chip c3"><i style="background:var(--green)"></i>直接用于裁切</span>
+        <img class="mascot" src="img/mascotte.jpg" width="513" height="403" alt="Leonardo 的吉祥物:蓝紫色的风格化留胡子面孔,位于发光圆环中">
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><strong class="grad-text">350+</strong><span>个命令</span></div>
+      <div class="stat"><strong class="grad-text">19</strong><span>个 CAD 版本</span></div>
+      <div class="stat"><strong class="grad-text">9</strong><span>种语言</span></div>
+      <div class="stat"><strong class="grad-text">16</strong><span>种排料策略</span></div>
+      <div class="stat"><strong class="grad-text">8</strong><span>种刀口形状</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOVITÀ ============ -->
+<section class="section section-alt" id="novita">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">2026 年 12 月新功能</span>
+      <h2><span class="grad-text">5.3</span> 版本的新内容</h2>
+      <p>所有模块均已用 C# 重写,命令、窗口和文件与以往完全一致。此外还新增了 Comelz 文件、与其他 CAD 的数据交换,以及处理部件的新命令。</p>
+    </div>
+    <div class="news-grid">
+      <div class="card reveal"><span class="tag-new">全新</span><h3>Comelz 和 Caligola</h3><p>直接从图纸生成 Comelz 机器所需的文件:<code>.cpz</code>、<code>.cmz</code> 以及 Caligola 的 <code>.cal</code> 项目,分皮具和鞋类两种类型,包含切割、刀口、打孔以及画笔线或参考线。<code>COMELZ-TUTTO</code> 一次选择即可全部写出,<code>COMELZ-IMPORTA</code> 可将现有文件导回 CAD。</p></div>
+      <div class="card reveal"><span class="tag-new">全新</span><h3>其他 CAD 的 DXF</h3><p>使用近 200 个现成配置文件导入和导出主流制版 CAD 的 DXF,另支持标准 AAMA 和 ASTM D6673。配置文件已用 CalCon 逐个文件比对(<code>CAD-IMPORTA</code>、<code>CAD-ESPORTA</code>)。</p></div>
+      <div class="card reveal"><span class="tag-new">全新</span><h3>移动、复制和缩放部件</h3><p>选中外轮廓,整个部件连同内部所有内容一起移动或复制(<code>SPOSTA-PEZZO</code>、<code>COPIA-PEZZO</code>)。<code>SCALAXY</code> 以各部件中心为基点,按不同的 X、Y 比例缩放。</p></div>
+      <div class="card reveal"><span class="tag-new">全新</span><h3>可定制的轮廓检查</h3><p>每项检查都可单独开关,限值也可修改。还能找出重叠的部件和线条、过短线段、脱离或重复的刀口、不在平面上的对象,其中许多一键即可修正。<code>SEMPLIFICA_CONTORNI</code> 去除多余顶点,而不改变版片形状。</p></div>
+      <div class="card reveal"><span class="tag-new">全新</span><h3>所有设置集中在一个窗口</h3><p>用 <code>IMPOSTAZIONI</code> 即可在一处找到 Leonardo 全部命令的选项,无需逐个命令查找。</p></div>
+      <div class="card reveal"><span class="tag-new">全新</span><h3>制版手册中的结构做法</h3><p>在 <code>DQ</code> 绘图器中提供经典包袋结构:大身与侧围围条、内折侧片、定型组装、带包边条的底、袋式里布、圆管手挽、Bugatti 和弧形结构(centine)。</p></div>
+      <div class="card reveal"><span class="tag-new">全新</span><h3>AI 助手:Mauro 教授</h3><p>新增角色,逐步讲解 Leonardo 的命令。聊天中可附加图片和 PDF,配置有专门的窗口。</p></div>
+      <div class="card reveal"><span class="tag-new">改进</span><h3>更精准的裁切和排料</h3><p>按版片真实形状排料,不重叠,边界精确。在 AAMA 中,绘制的刀口在开放的内部切割线上也能切出。ATOM 可导入排版布局,并按款号生成文件夹。</p></div>
+      <div class="card reveal"><span class="tag-new">改进</span><h3>AutoCAD 与 ZWCAD 一致</h3><p>AutoCAD 上的工具栏包含所有新按钮,帮助文档与 ZWCAD 相同,并包含 AI 助手章节。窗口样式也新增可选项:经典或 Windows 11。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASSISTENTE IA ============ -->
+<section class="section section-ia" id="ia">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">新功能 · AI 助手</span>
+      <h2><span class="grad-text">用日常语言</span>向图纸提问</h2>
+      <p>内置于 CAD 的人工智能助手,懂版师的手艺,也懂 Leonardo 的命令。</p>
+    </div>
+
+    <div class="ia-grid">
+      <div class="ia-text reveal">
+        <p>运行 <code>LEO_IA</code> 命令,图纸旁会打开一个聊天窗口。像问同事一样提问:助手读取 <code>DATIM</code> 和 <code>DATIT</code> 图块中的部件、材料和数量,以及排料台面、文字和图层,然后回答你。需要时它会查看图纸图像、对比两个部件,并高亮显示所谈到的部件。</p>
+        <p>它还可以运行你允许的 Leonardo 命令,改动图纸前会先请你确认;它所做的操作一键即可撤销。计算仍由 Leonardo 完成:用料、成本和清单都来自它的命令。</p>
+        <span class="avail">适用于所有版本:ZWCAD 2015+ 和 2017–2027,AutoCAD 2018 和 2022–2027</span>
+      </div>
+      <div class="chat reveal" aria-label="与助手的对话示例">
+        <div class="chat-bar"><b>Leonardo AI</b> · 版师角色</div>
+        <div class="chat-body">
+          <div class="msg u">哪些部件还没有指定材料?</div>
+          <div class="msg a">有两个:<b>Fascia</b>(围条)和 <b>Fodera tasca</b>(口袋里布)。我已在图纸中高亮显示。要我对它们打开 <code>MAT</code> 吗?</div>
+          <div class="msg u">好,然后计算用料。</div>
+          <div class="msg a">完成。运行 <code>NOG</code> 之前请你确认:计算由 Leonardo 完成,我来解释结果。</div>
+        </div>
+        <div class="chat-note">对话示例。</div>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      <div class="card reveal"><div class="ico">🔎</div><h3>读取并查看图纸</h3><p>部件、材料和数量、排料台面、文字和图层;需要时查看图纸图像;对比两个部件,以毫米显示形状差异。</p></div>
+      <div class="card reveal"><div class="ico">✅</div><h3>命令需确认</h3><p>只运行被允许的 Leonardo 命令,写入图纸前先请你确认,最后一条命令一键撤销。</p></div>
+      <div class="card reveal"><div class="ico">🧑‍🎨</div><h3>按工作选择角色</h3><p>版师、Python 专家、多段线绘图员、基础资料专家,以及讲解命令的 Mauro 教授:由你选择谁来回答。可打开多个窗口,各用不同角色。</p></div>
+      <div class="card reveal"><div class="ico">🔐</div><h3>你的 AI,你的密钥</h3><p>服务商和模型由你选择,使用你自己的密钥。图纸数据只发送给你选定的服务商。</p></div>
+      <div class="card reveal"><div class="ico">🔌</div><h3>也可通过 MCP 使用 Claude</h3><p>Leonardo 通过 MCP(<code>LeonardoMcp.exe</code>)连接 Claude:同样的工具,就在你常用的程序里。</p></div>
+      <div class="card reveal"><div class="ico">🪟</div><h3>多个聊天,多张图纸</h3><p>可同时打开多个聊天窗口,每个有自己的对话、模型和角色,并可分别指定处理哪一张已打开的图纸。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNZIONI ============ -->
+<section class="section" id="funzioni">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">功能</span>
+      <h2>版师的全部工作,<span class="grad-text">尽在一个菜单</span></h2>
+      <p>从第一条线到裁切机文件。每个命令在 LEONARDO 菜单中都有图标,也可直接键入。</p>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">01 · 版片</span>
+        <h3>大身、围条、省道和工字褶</h3>
+        <p>填写窗口,即可在预览中看到部件生成。每个尺寸都可以一键从图纸中拾取。</p>
+        <ul>
+          <li>带圆角和弧形边的大身、定尺寸围条、省道和工字褶。</li>
+          <li>现成的侧片、底部、风琴片和里布结构。</li>
+          <li>部件自带折线、刀口和名称。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">DQ</span><span class="cmd">DQL</span><span class="cmd">DQF</span><span class="cmd">DQFM</span><span class="cmd">DQP</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>DQ · 四边形图形绘图器</em></div><img class="zoomable" loading="lazy" src="img/dq.png" alt="DQ 窗口:带宽度、高度和过渡圆角半径的大身,含尺寸标注预览" data-cap="DQ: il quadrante con raggi diversi in alto e in basso, quotato nell'anteprima."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">02 · 放样与展开</span>
+        <h3>漏斗形、水桶包及曲面的平面展开</h3>
+        <p>从底到口:Leonardo 展开连接两者的曲面,带真实母线和检验尺寸。</p>
+        <ul>
+          <li>两个图形间的过渡面、管状件、分瓣手挽、嵌入式口袋。</li>
+          <li>将 3D 围条展开到平面,保持真实长度。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">DQT</span><span class="cmd">UNROLLSWEEP6</span><span class="cmd">PASSANTE</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>DQT · 展开放样</em></div><img class="zoomable" loading="lazy" src="img/dqt.png" alt="放样窗口:圆底与矩形开口之间的过渡面,展开为一片" data-cap="DQT: raccordo fra un fondo tondo e una bocca rettangolare, sviluppato con le generatrici."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">03 · 手套</span>
+        <h3>根据手部尺寸生成手套纸样</h3>
+        <p>输入尺寸或选择尺码:Leonardo 绘出手掌主片、拇指、指叉片和指根三角片,并带缝线、折线和刀口。</p>
+        <ul>
+          <li>经典手套、两片式、运动和驾驶手套。</li>
+          <li>六种拇指类型和企业尺码表,预设可保存。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">DISEGNAGUANTI</span><span class="cmd">DG</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>DISEGNAGUANTI</em></div><img class="zoomable" loading="lazy" src="img/disegnaguanti.png" alt="手套绘制窗口,含量手图和手套部件" data-cap="DISEGNAGUANTI: dalla mano di misura a tutti i pezzi del guanto."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">04 · 轮廓</span>
+        <h3>干净的轮廓,随时可裁切</h3>
+        <p>一个窗口检查整张图纸:未闭合轮廓、未连接线段、缺口、重复对象和走向。简单问题自动修正。</p>
+        <ul>
+          <li>将线段连接为闭合多段线,无需 PEDIT。</li>
+          <li>所有轮廓统一走向,并可指定新起点。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">CONTROLLA_CONTORNI</span><span class="cmd">CATENA_UNISCI</span><span class="cmd">TROVA_GAP</span><span class="cmd">VERSO_UNIFORME</span><span class="cmd">SEMPLIFICA_CONTORNI</span><span class="cmd">Y</span><span class="cmd">PC</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>CONTROLLA_CONTORNI</em></div><img class="zoomable" loading="lazy" src="img/controlla_contorni.png" alt="轮廓检查窗口及发现的问题列表" data-cap="CONTROLLA_CONTORNI: errori e avvisi del disegno, con un clic l'oggetto si accende."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">05 · 刀口</span>
+        <h3>按尺寸打刀口,可复制和转换</h3>
+        <p>在精确距离处打刀口,在需要缝合的部件之间传递,并转换为适合你机器的格式。</p>
+        <ul>
+          <li>格式:刀口、切割刀口、Mozart、Geber 点。</li>
+          <li>切入轮廓的刀口,八种形状,含圆角形式。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">TACCA</span><span class="cmd">TACCA_DA_MISURA</span><span class="cmd">COPIA_TACCHE</span><span class="cmd">SOSTITUISCI_TACCHE</span><span class="cmd">METTI_V</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>METTI_V · 刀口设置</em></div><img class="zoomable" loading="lazy" src="img/metti_v.png" alt="METTI_V 窗口:刀口类型、宽度和深度,带预览" data-cap="METTI_V: tacca triangolare, rettangolare o semicircolare tagliata nel contorno."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">06 · 部件数据</span>
+        <h3>名称、材料、工艺和配件</h3>
+        <p>每个部件都带着自己的数据,从列表中选取:随图纸一起流转,无需单独文件。</p>
+        <ul>
+          <li>材料资料库:供应商、价格、皮料或卷材、颜色。</li>
+          <li>按材料或类别着色的分布图,带图例。</li>
+          <li>检查缺少名称或材料的部件。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">NOM</span><span class="cmd">MAT</span><span class="cmd">LAV</span><span class="cmd">ACC</span><span class="cmd">MAPPAMAT</span><span class="cmd">CONTROLLA</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>MAPPAMAT · 材料分布图</em></div><img class="zoomable" loading="lazy" src="img/mappamat.png" alt="材料分布图窗口,含图例和待处理部件" data-cap="MAPPAMAT: i pezzi colorati per materiale, e in evidenza quelli da sistemare."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">07 · 裁切</span>
+        <h3>AAMA、ATOM、Comelz、Geber 和 Modaris</h3>
+        <p>从版片到裁切机文件,不改动图纸。写出前会有窗口显示错误和警告:点击即可定位到部件。</p>
+        <ul>
+          <li>AAMA DXF 可为单一文件或每部件一个文件,也支持整个文件夹批量处理。</li>
+          <li>ATOM 布局,含 <code>.lay</code>、<code>.die</code>、<code>.shc</code> 文件。</li>
+          <li>Comelz <code>.cpz</code>、<code>.cmz</code> 文件和 Caligola 的 <code>.cal</code> 项目。</li>
+          <li>其他 CAD 的 DXF,近 200 个配置文件,支持导入和导出。</li>
+          <li>Geber 刀口、模板以及从 Modaris(Lectra)的转换。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">AAMA</span><span class="cmd">AAMA_ESTRAI</span><span class="cmd">AAMA-BATCH</span><span class="cmd">ATOM-LAYOUT</span><span class="cmd">GEBER</span><span class="cmd">MODARIS-AAMA</span><span class="cmd">COMELZ-TUTTO</span><span class="cmd">CAD-IMPORTA</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>AAMA · 部件检查</em></div><img class="zoomable" loading="lazy" src="img/aama-controllo.png" alt="AAMA 部件检查窗口,显示错误和警告" data-cap="AAMA: il controllo dei pezzi prima di creare i blocchi per la macchina da taglio."></div>
+    </div>
+
+    <div class="feat rev reveal">
+      <div class="feat-text">
+        <span class="feat-num">08 · 排料</span>
+        <h3>台面和皮料上的损耗更少</h3>
+        <p>排布部件以节省材料。可同时尝试所有策略,保留最佳方案。</p>
+        <ul>
+          <li>按真实形状排料,可为瑕疵和夹具设置禁排区。</li>
+          <li>限时优化,并对比 16 种策略。</li>
+          <li>原始部件保持原位。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">NESTING_CONFRONTA</span><span class="cmd">NESTING-OTTIMIZZA</span><span class="cmd">NESTING-TRUESHAPE3</span><span class="cmd">NESTING-BESTFIT</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>NESTING_CONFRONTA</em></div><img class="zoomable" loading="lazy" src="img/nesting_confronta.png" alt="排料对比窗口:16 种策略及台面预览" data-cap="NESTING_CONFRONTA: 16 strategie a confronto, la migliore segnata con la stella."></div>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-text">
+        <span class="feat-num">09 · 用料与成本</span>
+        <h3>用料、款式成本和物料清单</h3>
+        <p>计算皮料、补强衬料、衬布、里料和配件的用料,损耗逐步说明。</p>
+        <ul>
+          <li>将部件摆放在样品皮料上测定损耗,可包含瑕疵。</li>
+          <li>款式成本:材料、配件、工艺和缝制,含加价。</li>
+          <li>HTML、CSV 和 Excel 文档,以及 DIBA(物料清单)。</li>
+        </ul>
+        <div class="cmds"><span class="cmd">NOG</span><span class="cmd">COMPUTO_COSTI</span><span class="cmd">RIEPILOGO_MATERIALI</span><span class="cmd">DIBA</span></div>
+      </div>
+      <div class="window"><div class="window-bar"><span></span><span></span><span></span><em>NOG · 用料计算结果</em></div><img class="zoomable" loading="lazy" src="img/nog-risultati.png" alt="用料计算结果,含皮料、衬布和里料表格" data-cap="NOG: consumi netti e lordi in dm² per pelle, tele e fodere, con lo sfrido."></div>
+    </div>
+
+    <div class="more-grid">
+      <div class="card reveal"><h3><span class="ico" style="margin:0">〰️</span>偏移与缝线</h3><p>2 至 10 毫米缝线、纹向、递增偏移,以及单段偏移的五种方式。</p><div class="cmds"><span class="cmd">OFT_2…10</span><span class="cmd">OFI</span><span class="cmd">OFFSET_TRATTO</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">🖨️</span>排版图与毛料裁片</h3><p>可直接用于绘图仪的纸样,A3 也可;尖角或圆角的毛料裁片。</p><div class="cmds"><span class="cmd">PRESTAMPA</span><span class="cmd">SBOZZO</span><span class="cmd">SBOZZO_RETT</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">📄</span>技术单</h3><p>带图片的部件单,交互式 HTML 和 CSV;以及带成本的配件单和工艺单。</p><div class="cmds"><span class="cmd">SCHEDAPRO</span><span class="cmd">SCHEDA-ACC</span><span class="cmd">SCHEDA-LAV</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">🔍</span>在档案中查找版片</h3><p>在文件夹内所有 DWG 中查找与某版片相同的部件,即使经过旋转、镜像或偏移。</p><div class="cmds"><span class="cmd">CERCASAGOME3</span><span class="cmd">CS3</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">✏️</span>图形与工具</h3><p>腰圆形、卵形、椭圆、摆线、黄金矩形、找方、快速文字标注,以及一键裁切图层。</p><div class="cmds"><span class="cmd">OVALE</span><span class="cmd">OVOLO</span><span class="cmd">CENTRO</span><span class="cmd">OUTCUT</span></div></div>
+      <div class="card reveal"><h3><span class="ico" style="margin:0">🧵</span>带襻</h3><p>根据肩带侧视图展开带襻,带预览。</p><div class="cmds"><span class="cmd">PASSANTE</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICONE ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="icons-band reveal">
+      <div class="mosaic" aria-hidden="true"></div>
+      <div class="inner">
+        <span class="kicker">LEONARDO 菜单</span>
+        <h2>超过 <span class="grad-text">350 个命令</span>,每个都有专属图标</h2>
+        <p>菜单和工具栏按工作阶段划分:绘图、多段线、偏移、刀口、材料与款号、AAMA 与导出、用料与报表。意大利语指南讲解每个命令。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLUSSO ============ -->
+<section class="section section-alt" id="flusso">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">工作流程</span>
+      <h2>从版片到裁切,<span class="grad-text">只需 9 步</span></h2>
+      <p>在 Leonardo 中完成一个款式的常规流程。</p>
+    </div>
+    <div class="flow">
+      <div class="step reveal"><h3>绘制版片</h3><p>基本图形、大身、围条、省道、展开放样、带襻、手套。</p></div>
+      <div class="step reveal"><h3>整理轮廓</h3><p>闭合多段线,找出缺口,用 <code>CONTROLLA_CONTORNI</code> 全面检查。</p></div>
+      <div class="step reveal"><h3>指定裁切图层</h3><p>外轮廓放在 <code>OUTCUT</code>,内部切割放在 <code>INTCUT</code>,修边线放在 <code>ENDCUT</code>。</p></div>
+      <div class="step reveal"><h3>录入部件数据</h3><p>名称、材料、工艺、配件。然后运行 <code>CONTROLLA</code> 和 <code>MAPPAMAT</code>。</p></div>
+      <div class="step reveal"><h3>打刀口</h3><p>按尺寸打、在缝合部件之间复制,或直接切入轮廓。</p></div>
+      <div class="step reveal"><h3>偏移、缝线、毛料裁片</h3><p>缝线、纹向、毛料裁片和模板。</p></div>
+      <div class="step reveal"><h3>准备裁切</h3><p>根据你的机器选择 AAMA DXF、ATOM 布局或 Geber。</p></div>
+      <div class="step reveal"><h3>打印纸样</h3><p><code>PRESTAMPA</code> 加台面排料。</p></div>
+      <div class="step reveal"><h3>用料与文档</h3><p>用料、款式成本、部件单和物料清单。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section" id="video">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">视频</span>
+      <h2>看 Leonardo <span class="grad-text">实际操作</span></h2>
+      <p>在 ZWCAD 中录制的简短视频,无声音。从列表中选择命令:播完后自动进入下一个。</p>
+    </div>
+    <div class="player reveal">
+      <div class="player-main">
+        <video id="pv" controls muted playsinline preload="metadata"></video>
+        <div class="player-cap"><b id="pvTitolo"></b><span id="pvTesto"></span><em id="pvNum"></em></div>
+      </div>
+      <ol class="playlist" id="playlist"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERIA ============ -->
+<section class="section" id="galleria" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">图库</span>
+      <h2>Leonardo <span class="grad-text">实战展示</span></h2>
+      <p>命令窗口,与你在 CAD 中看到的一样。点击图片可放大。</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ COMPATIBILITÀ ============ -->
+<section class="section section-alt" id="compatibilita">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">兼容性</span>
+      <h2>兼容<span class="grad-text">你的 CAD</span></h2>
+      <p>Windows 10 或更高版本,64 位。ZWCAD 和 AutoCAD 上菜单与命令完全相同。</p>
+    </div>
+    <div class="compat">
+      <div class="card reveal">
+        <h3 style="margin-bottom:.6rem">支持的 CAD</h3>
+        <table class="cad-table">
+          <thead><tr><th>程序</th><th>版本</th><th>CAD 语言</th></tr></thead>
+          <tbody>
+            <tr><td><b>ZWCAD</b></td><td>2015+ · 2017 · 2018 · 2026 · 2027</td><td>IT · EN · FR</td></tr>
+            <tr><td><b>ZWCAD</b></td><td>2019 · 2020 · 2021 · 2022 · 2023 · 2024 · 2025</td><td>IT · EN · FR · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2018</td><td>IT · EN · FR · ES · ZH · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2022</td><td>IT · EN · FR · ES · DE · PT · ZH · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2023 · 2024 · 2025 · 2026</td><td>IT · EN · FR · ES · DE · ZH · RU</td></tr>
+            <tr><td><b>AutoCAD</b></td><td>2027</td><td>IT · EN · FR · DE · ZH · RU</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem;font-size:.92rem">一个安装程序适用全部 19 个版本:在第一页选择程序和语言,它还会显示电脑上装有哪些 CAD。在 AutoCAD 2018、2022、2023 和 2024 上,模块使用 .NET Framework 4.8,因此无需 .NET 10 运行时。</p>
+        <h3 style="margin:1.6rem 0 .6rem">Leonardo 的语言</h3>
+        <p style="font-size:.95rem">Leonardo 可安装在意大利语、英语或法语版 CAD 上,许多年份版本还支持俄语、西班牙语、德语、葡萄牙语或中文版 CAD(见表格)。在每个版本上它都支持九种语言,涵盖菜单、命令、提示、消息和窗口:CAD 本身没有的语言,可在英文版 CAD 上使用。用 <code>LEO_LINGUA</code> 可随时切换语言。</p>
+        <div class="fmt">
+          <span><b>Italiano</b></span>
+          <span><b>English</b></span>
+          <span><b>Français</b></span>
+          <span><b>Español</b></span>
+          <span><b>Deutsch</b></span>
+          <span><b>Português</b></span>
+          <span><b>中文</b></span>
+          <span><b>Shqip</b></span>
+          <span><b>Русский</b></span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:.6rem">文件与机器</h3>
+        <p style="font-size:.95rem">读写你车间里已在使用的格式。</p>
+        <div class="fmt">
+          <span><b>DWG / DXF</b> 图纸</span>
+          <span><b>AAMA DXF</b> 和 ASTM D6673</span>
+          <span><b>Excel</b> XLS / XLSX</span>
+          <span><b>HTML / CSV</b> 单据与用料</span>
+        </div>
+        <p style="font-size:.95rem;margin-top:1rem">裁切机</p>
+        <div class="fmt">
+          <span><b>Comelz</b> .cpz .cmz (CM44, P44)</span>
+          <span><b>ATOM</b> .lay .die .shc</span>
+          <span><b>Teseo</b></span>
+          <span><b>Elitron</b></span>
+          <span><b>Lectra</b></span>
+          <span><b>Gerber</b> 刀口</span>
+          <span><b>Mozart</b> 刀口</span>
+        </div>
+        <p style="font-size:.95rem;margin-top:1rem">支持导入导出的程序,附近 200 个现成 DXF 配置文件</p>
+        <div class="fmt">
+          <span><b>AAMA</b> 292</span>
+          <span><b>ASTM D6673</b></span>
+          <span><b>Assyst</b></span>
+          <span><b>ATOM</b> .lay .die .shc</span>
+          <span><b>Calcad</b></span>
+          <span><b>Caligola</b> .cal</span>
+          <span><b>Comelz</b> .cpz .cmz</span>
+          <span><b>CorelDRAW</b></span>
+          <span><b>Crispin</b></span>
+          <span><b>Elitron</b></span>
+          <span><b>Gerber</b></span>
+          <span><b>Inescop</b></span>
+          <span><b>Lectra</b> Modaris</span>
+          <span><b>Mozart</b></span>
+          <span><b>Naxos</b></span>
+          <span><b>Nortile</b></span>
+          <span><b>Parmel</b></span>
+          <span><b>Rhinoceros</b></span>
+          <span><b>Romans CAD</b></span>
+          <span><b>Shoemaster</b></span>
+          <span><b>Sipeco</b></span>
+          <span><b>Teseo</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHI SONO ============ -->
+<section class="section section-alt" id="chi">
+  <div class="container">
+    <div class="about">
+      <div class="about-card reveal">
+        <img src="img/logo.png" alt="">
+        <h3>Leonardo Guasqui</h3>
+        <p>创始人兼开发者<br>意大利托斯卡纳 Montespertoli</p>
+      </div>
+      <div class="about-text reveal">
+        <span class="kicker">幕后的人</span>
+        <h2>一个个人项目,<span class="grad-text">源于制版工作</span></h2>
+        <p>Leonardo 是我的个人项目,源于我在奢侈皮具制版领域的经验。每个命令都针对制版工作中的典型问题:一项耗时数小时的操作、裁切机读不了的文件、需要手工重算的用料。</p>
+        <p>项目一个命令一个命令地成长,起初用 AutoLISP,如今用 .NET 模块,目标始终如一:让版师专注于版型,而不是 CAD。</p>
+        <ul class="timeline">
+          <li><b>起点</b>:自学成才,从最初的 Visual Basic 程序到电子技术和微控制器。</li>
+          <li><b>自 2017 年起</b>:我为皮具行业编写的程序,连接裁切机。Leonardo 由此诞生。</li>
+          <li><b>如今</b>:Leonardo 运行于 ZWCAD 和 AutoCAD。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">常见问题</span>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Leonardo 支持哪些 CAD?</summary><p>支持 19 个版本:ZWCAD 2015+ 及 2017 至 2027,AutoCAD 2018 及 2022 至 2027,运行于 Windows 10 或更高版本 64 位系统。支持意大利语、英语或法语版 CAD,许多年份版本还支持俄语、西班牙语、德语、葡萄牙语或中文版;Leonardo 在每个版本上都支持九种语言。两个程序上的菜单、图标和命令完全相同。</p></details>
+      <details><summary>AI 助手是什么?</summary><p>CAD 内置的聊天窗口(<code>LEO_IA</code> 命令):用你自己的语言提问,助手读取图纸、查看并对比部件,经你许可后运行 Leonardo 命令,并请你确认。AI 服务商由你选择,使用你自己的密钥;也可通过 MCP 连接 Claude。适用于所有版本:ZWCAD 2015+ 和 2017–2027,AutoCAD 2018 和 2022–2027。</p></details>
+      <details><summary>如何安装?</summary><p>使用统一安装程序:在第一页从 19 个版本(AutoCAD 2018 和 2022–2027,ZWCAD 2015+ 和 2017–2027)中选择要安装到的程序以及语言;它还会显示电脑上已安装哪些 CAD。随后它找到 CAD 安装位置,备份将被替换的文件,并放入菜单、图标、图块和列表。启动 CAD 后命令即可使用。</p></details>
+      <details><summary>我从 Mozart 或其他程序转过来:学会要多久?</summary><p>很快。来自 Mozart 的用户能找到原有的刀口,一个命令即可转换。菜单按工作阶段划分,意大利语指南讲解每个命令及其窗口。</p></details>
+      <details><summary>能用我现有的图纸吗?</summary><p>可以:Leonardo 处理普通的 DWG 和 DXF 文件。它还能转换 Modaris 文件,读写 Comelz 和 Caligola 文件、其他主流 CAD 的 DXF,以及最常用格式的刀口。</p></details>
+      <details><summary>它比其他程序强在哪里?</summary><p>Leonardo 不是独立的 CAD:它在 ZWCAD 和 AutoCAD 内部运行,处理普通的 DWG 和 DXF,因此无需更换程序或格式。它源于皮具制版经验,覆盖从绘图到机器的全流程:</p><ul style="padding:0 20px 18px 40px;color:var(--text2)"><li><b>制版</b>:大身、围条、风琴片、放样与展开、手套、8 种形状的刀口,以及包袋制版手册中的经典结构。</li><li><b>部件数据存于图纸</b>:名称、材料、工艺和配件随版片流转,无需单独文件。</li><li><b>用料与成本</b>:<code>NOG</code> 逐步计算用料和损耗,也可在带瑕疵的样品皮料上实测;随后生成款式成本、技术单和 Excel 物料清单。</li><li><b>裁切</b>:支持 Comelz、ATOM、Teseo、Elitron、Lectra、Gerber 和 AAMA 文件,并可与主流制版 CAD 导入导出;排料可对比 16 种策略。</li><li>CAD 内置 <b>AI 助手</b>,读取图纸,经你确认后运行命令。</li><li><b>绘图仪生态</b>:借助 <a href="printserver.html">Plotter Print Server</a>,裁切文件放入文件夹后即进入各绘图仪的优先级队列;文件按机器适配(HP-GL、GP-GL、DMPL),支持裁切补偿、归档和重打,还可在网络内另一台电脑的浏览器中管理队列。</li></ul></details>
+      <details><summary>能配合我的裁切机吗?</summary><p>Leonardo 写出大多数机器可读的 AAMA DXF、Comelz 和 ATOM 文件,以及 Teseo、Elitron、Lectra、Gerber 和 Mozart 格式,并为每台机器提供图层和颜色配置。如有疑问,请发给我一个示例文件。</p></details>
+      <details><summary>能获得什么支持?</summary><p>电子邮件支持,24 小时内回复;完整的意大利语指南;许可证包含更新。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="section section-alt" id="contatti">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">联系方式</span>
+      <h2>欢迎交流</h2>
+      <p>有关于程序的问题:请给我写信。</p>
+    </div>
+    <div class="contact">
+      <div class="card reveal"><div class="ico">✉️</div><h3>电子邮件</h3><a href="mailto:leonardo@guasqui.it">leonardo@guasqui.it</a></div>
+      <div class="card reveal"><div class="ico">🌐</div><h3>网站</h3><a href="https://www.guasqui.it" target="_blank" rel="noopener">www.guasqui.it</a></div>
+      <div class="card reveal"><div class="ico">💬</div><h3>支持</h3><span>24 小时内回复</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">Leonardo Pattern Design</a>
+    <span>© 2026 Leonardo Guasqui · 版本 5.3 · ZWCAD 和 AutoCAD 是其各自所有者的商标</span>
+    <a href="#top">↑ 返回顶部</a>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大图片">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一个">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一个">›</button>
+</div>
+
+<script>
+// Galleria: elenco scritto qui, così funziona anche aprendo il file dal disco (niente fetch).
+// Per aggiungere un'immagine: mettila in img/ e aggiungi una riga.
+var GALLERIA = [
+  ["dqt.png","展开放样","DQT · 圆底与矩形开口之间的过渡面"],
+  ["dq.png","大身","DQ · 带圆角半径和尺寸的大身"],
+  ["disegnaguanti.png","手套","DISEGNAGUANTI · 从手型到部件"],
+  ["passante.png","带襻","PASSANTE · 根据侧视图展开"],
+  ["controlla_contorni.png","轮廓检查","CONTROLLA_CONTORNI · 错误和警告"],
+  ["offset_tratto.png","单段偏移","OFFSET_TRATTO · 五种方式"],
+  ["metti_v.png","轮廓内刀口","METTI_V · 类型、宽度、深度"],
+  ["mappamat.png","材料分布图","MAPPAMAT · 图例和待处理部件"],
+  ["aama-controllo.png","AAMA 检查","AAMA · 生成图块前检查错误"],
+  ["atom-layout.png","ATOM 布局","ATOM-DATI · 版面和材料"],
+  ["nesting_confronta.png","排料对比","NESTING_CONFRONTA · 16 种策略"],
+  ["nog-risultati.png","用料","NOG · 皮料、衬布和里料(dm²)"],
+  ["computo_costi.png","款式成本","COMPUTO_COSTI · 材料和工艺"],
+  ["schedapro.png","部件单","SCHEDAPRO · HTML、CSV、图片"],
+  ["cercasagome3.png","查找版片","CERCASAGOME3 · 档案中的相同部件"]
+];
+// Video: metti file.mp4 e file.jpg (copertina) in video/ e aggiungi una riga ["file.mp4","说明"].
+var VIDEO = [
+  ["dq.mp4","DQ · 从大身到部件:圆角半径、弧形边、预览和绘制"],
+  ["dqf.mp4","DQF · 环绕大身的围条,按各段划分"],
+  ["contorni.mp4","CONTROLLA_CONTORNI · 缺口、重复和未连接对象,一键修正"],
+  ["dati.mp4","NUM、NOM、MAT 和 MAPPAMAT · 为部件指定款号、名称和材料,再生成彩色分布图"],
+  ["tacche.mp4","INSERISCI_TACCA、COPIA_TACCHE 和 METTI_V · 从大身到围条的刀口,再切成 V 形"],
+  ["nesting.mp4","NESTING_CONFRONTA · 对比 17 种策略,最佳方案放到台面上"],
+  ["consumi.mp4","NOG · 15 件的皮料、衬布和里料用料,附结果文档"],
+  ["aama.mp4","AAMA 和 AAMA_ESTRAI · 部件先变为 AAMA 图块,再输出用于裁切的 DXF"]
+];
+
+(function(){
+  var gal = document.getElementById('gallery');
+  GALLERIA.forEach(function(g){
+    var b = document.createElement('button');
+    b.className = 'g-item reveal';
+    b.type = 'button';
+    b.innerHTML = '<div class="thumb"><img loading="lazy" src="img/'+g[0]+'" alt="'+g[1]+'"></div><div class="cap"><b>'+g[1]+'</b><span>'+g[2]+'</span></div>';
+    b.dataset.src = 'img/'+g[0];
+    b.dataset.cap = g[1]+' · '+g[2];
+    gal.appendChild(b);
+  });
+  // lettore video: "COMANDI · testo" diventa titolo e descrizione
+  var pv = document.getElementById('pv'), lista = document.getElementById('playlist'), bottoni = [], corrente = 0;
+  function mmss(s){ s = Math.round(s); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+  function parti(v){ var p = v[1].split(' · '); return {titolo:p[0], testo:p.slice(1).join(' · ')}; }
+  function scegli(i, parti_subito){
+    corrente = i;
+    var v = VIDEO[i], p = parti(v);
+    pv.src = 'video/'+v[0];
+    pv.poster = 'video/'+v[0].replace(/\.mp4$/,'.jpg');
+    document.getElementById('pvTitolo').textContent = p.titolo;
+    document.getElementById('pvTesto').textContent = p.testo;
+    document.getElementById('pvNum').textContent = (i+1)+' / '+VIDEO.length;
+    bottoni.forEach(function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    if (parti_subito) { var pr = pv.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  }
+  VIDEO.forEach(function(v, i){
+    var p = parti(v), li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<img loading="lazy" alt="" src="video/'+v[0].replace(/\.mp4$/,'.jpg')+'"><span><span class="t"></span><span class="d"></span></span>';
+    b.querySelector('.t').textContent = p.titolo;
+    b.querySelector('.d').textContent = p.testo;
+    b.addEventListener('click', function(){
+      scegli(i, true);
+      // sul telefono l'elenco è sotto il filmato: si torna al filmato
+      var r = pv.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > innerHeight) pv.scrollIntoView({block:'center'});
+    });
+    li.appendChild(b); lista.appendChild(li); bottoni.push(b);
+    // durata accanto al testo, letta dal file
+    var m = document.createElement('video');
+    m.preload = 'metadata';
+    m.addEventListener('loadedmetadata', function(){ b.querySelector('.d').textContent = mmss(m.duration)+' · '+p.testo; });
+    m.src = 'video/'+v[0];
+  });
+  pv.addEventListener('ended', function(){ if (corrente < VIDEO.length-1) scegli(corrente+1, true); });
+  if (VIDEO.length) scegli(0, false); else document.getElementById('video').style.display = 'none';
+
+  // lightbox su galleria e schermate
+  var items = [];
+  document.querySelectorAll('.g-item, img.zoomable').forEach(function(el){
+    var src = el.dataset.src || el.getAttribute('src');
+    var cap = el.dataset.cap || el.getAttribute('alt') || '';
+    var i = items.length;
+    items.push({src:src, cap:cap});
+    el.addEventListener('click', function(){ open(i); });
+  });
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), cur = 0;
+  function show(){ lbImg.src = items[cur].src; lbImg.alt = items[cur].cap; lbCap.textContent = items[cur].cap; }
+  function open(i){ cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('lbClose').focus(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  function step(d){ cur = (cur + d + items.length) % items.length; show(); }
+  document.getElementById('lbClose').onclick = close;
+  document.getElementById('lbPrev').onclick = function(){ step(-1); };
+  document.getElementById('lbNext').onclick = function(){ step(1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+
+  // menu su telefono
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var o = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', o);
+    burger.textContent = o ? '✕' : '☰';
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){
+    menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); burger.textContent = '☰';
+  }); });
+
+  // comparsa allo scorrimento
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  } else {
+    els.forEach(function(e){ e.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
