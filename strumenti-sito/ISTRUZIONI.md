@@ -1,0 +1,11 @@
+Traduci il file JSON strumenti-sito/traduzioni/segmenti.json (pagina web italiana del software CAD "Leonardo Pattern Design" per modellisti di pelletteria, sito guasqui.it) nella lingua indicata.
+
+Regole:
+- Scrivi strumenti-sito/traduzioni/tr_<codice>.json: stesse chiavi, stesso ordine, valori tradotti. JSON valido UTF-8 (ensure_ascii False). Scrivilo con uno script Python (json.dump) per evitare errori di escape.
+- Le chiavi NON si traducono (anche quelle che iniziano con "attr:" o "js:" contengono il testo italiano: lascia la chiave com'è, traduci solo il valore).
+- I valori possono contenere HTML: mantieni ESATTAMENTE tutti i tag, nello stesso ordine e numero, con gli stessi attributi (class, href, id, style...). Traduci solo il testo fra i tag. Mantieni anche tag che sembrano spaiati (es. "</a>" finale) e gli a capo/spazi fra i tag. Non tradurre il contenuto di <code>.
+- Non tradurre: nomi dei comandi in MAIUSCOLO (DQ, NOG, AAMA, METTI_V, LEO_IA, LEO_LINGUA...), nomi di prodotti e marchi (Leonardo Pattern Design, ZWCAD, AutoCAD, Comelz, ATOM, Teseo, Elitron, Lectra, Gerber, Mozart, Modaris, Caligola, Claude, MCP, Excel, Plotter Print Server...), formati e estensioni (DWG, DXF, AAMA 292, HP-GL, .cpz...), numeri, versioni, indirizzi email, URL. "Print server" nel menu resta "Print server".
+- Lessico di pelletteria: sagoma = pattern piece (nella lingua di arrivo il termine tecnico del settore), tacca = notch, modellista = pattern maker, modelleria = pattern making, fascia = gusset band, soffietto = bellows/gusset, quadrante = front/back panel, tracciatura = development/layout, sfrido = waste, consumi = material consumption, tele = interlinings, fodere = linings, pelle = leather, taglio = cutting, nesting = nesting, tavola = cutting table/marker.
+- Stile: testo di marketing tecnico, chiaro, naturale per un professionista del settore in quella lingua, frasi brevi. Tono diretto ("tu" in italiano: usa la forma usuale per un sito commerciale nella lingua di arrivo).
+- La chiave "js: di " è la parola fra due numeri in "3 di 8" (video 3 su 8): traducila con spazi intorno (es. " of ").
+- Alla fine controlla con uno script che il file abbia tutte le chiavi e che per ogni valore la sequenza dei tag (re.findall(r'<[^>]+>')) sia identica all'originale; correggi le differenze. Rispondi solo "fatto" e il numero di chiavi, o il problema.
