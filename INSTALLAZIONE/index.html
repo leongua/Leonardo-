@@ -106,11 +106,11 @@ code,.cmd{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
 .zoomable{cursor:zoom-in}
 
 /* ---------- numeri ---------- */
-.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .stat{background:var(--bg);padding:26px 18px;text-align:center}
 .stat strong{display:block;font-family:var(--head);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
 .stat span{color:var(--text3);font-size:.9rem}
-@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
 
 /* ---------- novità ---------- */
 .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -356,6 +356,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
     <div class="stats reveal">
       <div class="stat"><strong class="grad-text">350+</strong><span>comandi</span></div>
       <div class="stat"><strong class="grad-text">19</strong><span>versioni di CAD</span></div>
+      <div class="stat"><strong class="grad-text">9</strong><span>lingue</span></div>
       <div class="stat"><strong class="grad-text">16</strong><span>strategie di nesting</span></div>
       <div class="stat"><strong class="grad-text">8</strong><span>forme di tacca</span></div>
     </div>
@@ -738,12 +739,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
       </div>
       <div class="about-text reveal">
         <span class="kicker">Chi c'è dietro</span>
-        <h2>Nato in laboratorio, <span class="grad-text">non in una software house</span></h2>
-        <p>Leonardo nasce dentro una manifattura toscana di pelletteria di lusso, dove lavoro come responsabile tecnico e sviluppatore. Ogni comando è partito da un problema vero del reparto modelli: un'operazione che prendeva ore, un file che la macchina da taglio non leggeva, un consumo da ricalcolare a mano.</p>
+        <h2>Un progetto personale, <span class="grad-text">nato dalla modelleria</span></h2>
+        <p>Leonardo è un mio progetto personale, nato dalla mia esperienza nella modelleria della pelletteria di lusso. Ogni comando risponde a un problema tipico del lavoro di modelleria: un'operazione che prende ore, un file che la macchina da taglio non legge, un consumo da ricalcolare a mano.</p>
         <p>Il progetto è cresciuto un comando alla volta, prima in AutoLISP e oggi in moduli .NET, sempre con lo stesso obiettivo: far lavorare il modellista sul modello, non sul CAD.</p>
         <ul class="timeline">
           <li><b>Le origini</b>: autodidatta, dai primi programmi in Visual Basic all'elettronica e ai microcontrollori.</li>
-          <li><b>Dal 2017</b>: software per la pelletteria in azienda, collegato alle macchine da taglio. Nasce Leonardo.</li>
+          <li><b>Dal 2017</b>: i miei programmi per la pelletteria, collegati alle macchine da taglio. Nasce Leonardo.</li>
           <li><b>Oggi</b>: Leonardo su ZWCAD e AutoCAD.</li>
         </ul>
       </div>
@@ -759,13 +760,13 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--text3);font-s
       <h2>Domande frequenti</h2>
     </div>
     <div class="faq reveal">
-      <details><summary>Con quali CAD funziona Leonardo?</summary><p>Con ZWCAD dalla versione 2024 alla 2027 e con AutoCAD 2018 e dalla 2024 alla 2027, su Windows 10 o successivo a 64 bit. Menu, icone e comandi sono gli stessi sui due programmi.</p></details>
-      <details><summary>Cos'è l'assistente IA?</summary><p>Una chat dentro il CAD (comando <code>LEO_IA</code>): chiedi in italiano e l'assistente legge il disegno, guarda i pezzi, li confronta e, se gli dai il permesso, lancia i comandi di Leonardo chiedendoti conferma. Scegli tu il fornitore di IA e usi la tua chiave; si collega anche a Claude via MCP. È disponibile per ogni versione: ZWCAD 2024–2027, AutoCAD 2018 e 2024–2027.</p></details>
+      <details><summary>Con quali CAD funziona Leonardo?</summary><p>Con 19 versioni: ZWCAD 2015+ e dalla 2017 alla 2027, AutoCAD 2018 e dalla 2022 alla 2027, su Windows 10 o successivo a 64 bit. Va sul CAD in italiano, inglese o francese, e in molti anni anche in russo, spagnolo, tedesco, portoghese o cinese; Leonardo parla nove lingue su ogni versione. Menu, icone e comandi sono gli stessi sui due programmi.</p></details>
+      <details><summary>Cos'è l'assistente IA?</summary><p>Una chat dentro il CAD (comando <code>LEO_IA</code>): chiedi nella tua lingua e l'assistente legge il disegno, guarda i pezzi, li confronta e, se gli dai il permesso, lancia i comandi di Leonardo chiedendoti conferma. Scegli tu il fornitore di IA e usi la tua chiave; si collega anche a Claude via MCP. È disponibile per ogni versione: ZWCAD 2015+ e 2017–2027, AutoCAD 2018 e 2022–2027.</p></details>
       <details><summary>Come si installa?</summary><p>Con un installatore unico: nella prima pagina scegli su quale programma installare, fra 19 versioni (AutoCAD 2018 e 2022–2027, ZWCAD 2015+ e 2017–2027), e la lingua; ti dice anche quali CAD sono installati sul PC. Poi trova dove è installato il CAD, fa una copia di sicurezza dei file che sostituisce e mette menu, icone, blocchi ed elenchi. All'avvio del CAD i comandi sono già pronti.</p></details>
       <details><summary>Arrivo da Mozart o da un altro programma: quanto ci metto a imparare?</summary><p>Poco. Chi arriva da Mozart ritrova le sue tacche e le converte con un comando. Il menu è diviso per fasi di lavoro e la guida in italiano spiega ogni comando con le sue finestre.</p></details>
       <details><summary>Posso usare i miei disegni attuali?</summary><p>Sì: Leonardo lavora su normali file DWG e DXF. Converte anche i file Modaris, legge e scrive i file Comelz e Caligola e i DXF degli altri CAD più diffusi, e le tacche dei formati più usati.</p></details>
-      <details><summary>Cosa ha più degli altri programmi?</summary><p>Leonardo non è un CAD a parte: lavora dentro ZWCAD e AutoCAD, sui normali DWG e DXF, quindi non cambi programma né formato. È nato in un reparto modelli di pelletteria e copre tutto il percorso, dal disegno alla macchina:</p><ul style="padding:0 20px 18px 40px;color:var(--text2)"><li><b>Modelleria</b>: quadranti, fasce, soffietti, tracciature e sviluppi, guanti, tacche in 8 forme e le costruzioni classiche del manuale di modelleria borse.</li><li><b>Dati del pezzo nel disegno</b>: nome, materiale, lavorazioni e accessori viaggiano con la sagoma, senza file a parte.</li><li><b>Consumi e costi</b>: <code>NOG</code> calcola consumi e sfridi passo per passo, anche misurati su una pelle campione con i difetti; poi costo del modello, schede tecniche e distinta base in Excel.</li><li><b>Taglio</b>: file per Comelz, ATOM, Teseo, Elitron, Lectra, Gerber e AAMA, più l'import e l'export con i CAD di modelleria più diffusi; nesting con 16 strategie da confrontare.</li><li><b>Assistente IA</b> dentro il CAD, che legge il disegno e lancia i comandi con la tua conferma.</li><li><b>Ecosistema plotter</b>: con <a href="printserver.html">Plotter Print Server</a> i file di taglio finiscono in una cartella e da lì in una coda con priorità per ogni plotter; il file viene adattato alla macchina (HP-GL, GP-GL, DMPL), con correzioni di taglio, archivio e ristampa, e la coda si controlla anche dal browser di un altro PC della rete.</li></ul></details>
-      <details><summary>Funziona con la mia macchina da taglio?</summary><p>Leonardo scrive il DXF AAMA che leggono la maggior parte delle macchine, i file per ATOM e le tacche Geber, con configurazioni di layer e colori per ogni macchina. Se hai dubbi, mandami un file di esempio.</p></details>
+      <details><summary>Cosa ha più degli altri programmi?</summary><p>Leonardo non è un CAD a parte: lavora dentro ZWCAD e AutoCAD, sui normali DWG e DXF, quindi non cambi programma né formato. È nato dall'esperienza nella modelleria di pelletteria e copre tutto il percorso, dal disegno alla macchina:</p><ul style="padding:0 20px 18px 40px;color:var(--text2)"><li><b>Modelleria</b>: quadranti, fasce, soffietti, tracciature e sviluppi, guanti, tacche in 8 forme e le costruzioni classiche del manuale di modelleria borse.</li><li><b>Dati del pezzo nel disegno</b>: nome, materiale, lavorazioni e accessori viaggiano con la sagoma, senza file a parte.</li><li><b>Consumi e costi</b>: <code>NOG</code> calcola consumi e sfridi passo per passo, anche misurati su una pelle campione con i difetti; poi costo del modello, schede tecniche e distinta base in Excel.</li><li><b>Taglio</b>: file per Comelz, ATOM, Teseo, Elitron, Lectra, Gerber e AAMA, più l'import e l'export con i CAD di modelleria più diffusi; nesting con 16 strategie da confrontare.</li><li><b>Assistente IA</b> dentro il CAD, che legge il disegno e lancia i comandi con la tua conferma.</li><li><b>Ecosistema plotter</b>: con <a href="printserver.html">Plotter Print Server</a> i file di taglio finiscono in una cartella e da lì in una coda con priorità per ogni plotter; il file viene adattato alla macchina (HP-GL, GP-GL, DMPL), con correzioni di taglio, archivio e ristampa, e la coda si controlla anche dal browser di un altro PC della rete.</li></ul></details>
+      <details><summary>Funziona con la mia macchina da taglio?</summary><p>Leonardo scrive il DXF AAMA che leggono la maggior parte delle macchine, i file per Comelz e ATOM, e i formati per Teseo, Elitron, Lectra, Gerber e Mozart, con configurazioni di layer e colori per ogni macchina. Se hai dubbi, mandami un file di esempio.</p></details>
       <details><summary>Che supporto ricevo?</summary><p>Supporto via email con risposta entro 24 ore, la guida completa in italiano e gli aggiornamenti inclusi nella licenza.</p></details>
     </div>
   </div>
